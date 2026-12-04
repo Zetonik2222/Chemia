@@ -215,6 +215,31 @@ footer .ver{display:block;margin-top:4px;font-size:.72rem}
 .ocino{visibility:hidden;transition:transform .45s cubic-bezier(.2,1.4,.4,1),visibility 0s linear .45s}
 .ocino.show{visibility:visible;transition:transform .45s cubic-bezier(.2,1.4,.4,1),visibility 0s}
 
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row2 .big{margin-bottom:12px;padding:12px}
+.row2 .big .bt{font-size:1.08rem}
+.big.mode[disabled]{opacity:.55;cursor:default}
+.big .cnt{display:inline-block;background:var(--bad);color:#fff;border-radius:10px;font-size:.8rem;padding:1px 7px;vertical-align:middle;margin-left:4px}
+.streak-box{text-align:center;margin:6px 0 2px;font-size:.98rem;color:var(--muted)}
+.streak-box b{color:var(--c2)}
+
+.streak-hero{display:flex;align-items:center;gap:12px;margin:0 0 16px;padding:12px 16px;border-radius:18px;background:var(--panel);border:2px solid var(--line)}
+.streak-hero .sh-fire{font-size:2.2rem;filter:grayscale(1);opacity:.5}
+.streak-hero .sh-num{font-size:2.6rem;font-weight:900;line-height:1;color:var(--muted);min-width:1.2em;text-align:center}
+.streak-hero .sh-txt{display:flex;flex-direction:column;line-height:1.25}
+.streak-hero .sh-txt b{font-size:1.15rem}
+.streak-hero .sh-txt small{color:var(--muted);font-size:.86rem}
+.streak-hero.on{border-color:#ff8a00;background:linear-gradient(135deg,rgba(255,90,0,.22),rgba(255,79,163,.14));box-shadow:0 0 22px rgba(255,110,0,.28)}
+.streak-hero.on .sh-fire{filter:none;opacity:1;animation:shf .9s ease-in-out infinite alternate;transform-origin:50% 90%}
+.streak-hero.on .sh-num{color:#ffb300;text-shadow:0 0 14px rgba(255,140,0,.6)}
+.streak-hero.warn{border-color:var(--bad);animation:shw 1.6s ease-in-out infinite}
+.streak-hero.warn .sh-txt small{color:#ff8fa8;font-weight:700}
+@keyframes shf{from{transform:scale(.92) rotate(-5deg)}to{transform:scale(1.12) rotate(5deg)}}
+@keyframes shw{0%,100%{box-shadow:0 0 10px rgba(255,61,110,.3)}50%{box-shadow:0 0 26px rgba(255,61,110,.7)}}
+.stat.sres b{color:#ffb300}
+.streak-hero{justify-content:center;text-align:center}
+.streak-hero .sh-txt{align-items:center}
+
 /* ===== ružovo-fialová téma: „nenávidím chémiu“ ===== */
 :root{
   --bg:#13071a; --panel:#211029; --panel2:#2c1536; --line:#43204f;
@@ -352,7 +377,7 @@ body{background-image:radial-gradient(1200px 600px at 10% -10%, rgba(255,79,163,
 .twrap.burn .timer>i{background:linear-gradient(90deg,#ff2a00,#ff8a00,#ffcf3a)}
 
 </style>
-<script>window.CHEMIA_VERSION='25. 11. 2026 21:48'</script>
+<script>window.CHEMIA_VERSION='04. 12. 2026 12:45'</script>
 </head>
 <body>
 <div class="doodles" aria-hidden="true">
@@ -400,9 +425,11 @@ body{background-image:radial-gradient(1200px 600px at 10% -10%, rgba(255,79,163,
     <div class="logo-wrap torn"><h1 class="logo l1">chémia</h1><h1 class="logo l2" aria-hidden="true">chémia</h1><span class="tape-piece"></span><span class="sticker s1">FUJ!</span><span class="sticker s2">NIE!</span><span class="sticker s3">PREČO?</span><span class="sticker s4">SOS</span></div>
     <p class="tag">Prežiť alkény. Nič viac nežiadame.</p><span class="hate" id="hate"></span>
   </div>
+  <div class="streak-hero" id="streakBox"></div>
   <p class="pickt">Čím sa dnes budeš trápiť?</p>
   <div class="topics" id="topics"></div>
   <div id="tests"></div>
+  <div id="modes"></div>
   <p class="wasted" id="wasted"></p>
   <div class="row">
     <button class="ghost" id="btnHist">📜 Záznam utrpenia</button>
@@ -544,7 +571,20 @@ body{background-image:radial-gradient(1200px 600px at 10% -10%, rgba(255,79,163,
     <li>Mechanizmus: + H⁺ → karbkatión → + H₂O → − H⁺ → alkohol.</li></ul></section>
   <section><h3>5. Dôkaz násobnej väzby</h3>
     <ul><li>Zriedený KMnO₄ (zásadité prostredie): <b>fialová → hnedá</b> (MnO₂).</li>
-    <li>CH₃–CH=CH₂ → CH₃–CH(OH)–CH₂–OH + MnO₂ + KOH</li></ul></section>
+    <li>CH₃–CH=CH₂ → CH₃–CH(OH)–CH₂–OH + MnO₂ + KOH</li>
+    <li>Koncentrovaný KMnO₄ v <b>kyslom</b> prostredí za tepla: <b>rozštiepi C=C</b> → karboxylové kyseliny a ketóny.</li>
+    <li>R₁–CH=CH–R₂ + 4 [O] → R₁–COOH + R₂–COOH (uhlík s H → kyselina, uhlík bez H → ketón)</li>
+    <li><b>Brómová voda</b> (žltohnedá) sa <b>odfarbí</b>: CH₂=CH₂ + Br₂ → CH₂Br–CH₂Br</li></ul></section>
+  <section><h3>Využitie</h3>
+    <ul><li><b>Etén (etylén):</b> bezfarebný horľavý plyn, sladkastá vôňa, so vzduchom výbušná zmes, narkotické účinky. Rastlinný hormón – dozrievanie plodov, opadávanie listov.</li>
+    <li>Etén → polyetylén, etanol, pesticídy, yperit, dozrievanie banánov.</li>
+    <li><b>Polyetylén:</b> teplom mäkne, odolný voči vode, chemikáliám a úderu, elektroizolačný → fólie, tašky, nádoby, potrubia, hadice, obaly.</li>
+    <li><b>Propylén</b> → polypropylén, acetón.</li></ul></section>
+  <section><h3>Alkadiény (CₙH₂ₙ₋₂)</h3>
+    <ul><li>Alkény s <b>dvoma</b> dvojitými väzbami.</li>
+    <li><b>Butadién:</b> škodlivý, smog (spaľovacie motory) → butadién-styrénový kaučuk.</li>
+    <li><b>Izoprén</b> (2-metylbuta-1,3-dién): bezfarebná prchavá kvapalina, súčasť terpénov (latex) → rukavice, tesnenia.</li></ul>
+    <table><tr><td><b>kumulované</b></td><td>C=C=C</td><td>propa-1,2-dién</td></tr><tr><td><b>konjugované</b></td><td>C=C–C=C</td><td>buta-1,3-dién</td></tr><tr><td><b>izolované</b></td><td>C=C–C–C=C</td><td>penta-1,4-dién</td></tr></table></section>
 </section>
 
 </div>
@@ -1491,13 +1531,48 @@ const BANK = [
 {d:'m',s:'z',q:'Hnedá látka, ktorá vznikne pri dôkaze KMnO₄, je:',a:'MnO₂',w:['KOH','KMnO₄','Mn'],x:'CH₃–CH=CH₂ + KMnO₄ → CH₃–CH(OH)–CH₂–OH + MnO₂ + KOH. Hnedý je MnO₂.'},
 {d:'m',s:'z',q:'CH₃–CH=CH₂ + KMnO₄ (zried., OH⁻) ⟶ organický produkt?',a:'CH₃–CH(OH)–CH₂–OH',w:['CH₃–CH₂–CH₂–OH','CH₃–CH₂–CH₃','CH₃–CO–CH₃'],x:'Na oba uhlíky dvojitej väzby sa naviaže OH → propán-1,2-diol.'},
 {d:'m',s:'z',q:'Od čoho závisí priebeh oxidácie KMnO₄?',a:'od teploty a prostredia',w:['od farby nádoby','od tlaku vzduchu','od ničoho'],x:'V zošite: oxidácia KMnO₄ – závisí od teploty a prostredia.'},
+// --- dôkaz: kyslý KMnO₄, brómová voda ---
+{d:'m',s:'z',q:'Koncentrovaný KMnO₄ v kyslom prostredí za tepla s alkénom:',a:'rozštiepi dvojitú väzbu C=C a uhlíky zoxiduje',w:[['pridá dve OH skupiny a vznikne diol','Diol vzniká so zriedeným KMnO₄ v zásaditom prostredí.'],'nereaguje','spojí alkény do polyméru'],x:'Kyslé prostredie / konc. KMnO₄ / teplo: štiepenie väzby C=C a následná oxidácia → karboxylové kyseliny a ketóny.'},
+{d:'m',s:'z',q:'Čo vzniká oxidáciou alkénu konc. KMnO₄ v kyslom prostredí?',a:'karboxylové kyseliny a ketóny',w:[['dioly','Dioly vznikajú v zásaditom prostredí so zriedeným KMnO₄.'],'alkány','polyméry'],x:'Molekula sa na dvojitej väzbe roztrhne, konce sa zoxidujú na –COOH (kyseliny) alebo C=O (ketóny).'},
+{d:'h',s:'z',q:'R₁–CH=CH–R₂ ⟶ (KMnO₄, H⁺, teplo) ⟶ ?',a:'R₁–COOH + R₂–COOH',w:[['R₁–CH(OH)–CH(OH)–R₂','Toto je produkt zriedeného KMnO₄ v zásaditom prostredí (diol).'],'R₁–CH₂–CH₂–R₂',['R₁–CHO + R₂–CHO','V kyslom prostredí s konc. KMnO₄ oxidácia pokračuje až na kyseliny.']],x:'Väzba C=C sa rozštiepi a každá polovica sa zoxiduje na karboxylovú kyselinu: R₁–CH=CH–R₂ + 4 [O] → R₁–COOH + R₂–COOH.'},
+{d:'m',s:'z',q:'Diol (dve OH skupiny) vznikne s KMnO₄:',a:'zriedeným, v zásaditom prostredí',w:[['koncentrovaným, v kyslom prostredí za tepla','Tam sa väzba štiepi a vznikajú kyseliny a ketóny.'],'v akomkoľvek prostredí rovnako','nikdy'],x:'a) zásadité / zriedený KMnO₄ → diol (fialová → hnedá). b) kyslé / konc. KMnO₄ za tepla → štiepenie, kyseliny a ketóny.'},
+{d:'h',s:'z',q:'Kedy vznikne pri štiepení kyslým KMnO₄ ketón (a nie kyselina)?',a:'keď uhlík dvojitej väzby nemá vodík (nesie dva alkyly)',w:['keď má uhlík dva vodíky','vždy na konci reťazca','keď je prostredie zásadité'],x:'Uhlík s H → –COOH (kyselina). Uhlík bez H (dva alkyly) → C=O (ketón). Napr. (CH₃)₂C= → acetón.'},
+{d:'e',s:'z',q:'Akú farbu má brómová voda?',a:'žltohnedú',w:['fialovú','modrú','je bezfarebná'],x:'Brómová voda je žltohnedá – s alkénom sa odfarbí.'},
+{d:'e',s:'z',q:'Čo sa stane s brómovou vodou, keď ju pridáme k alkénu?',a:'odfarbí sa',w:[['zmení sa z fialovej na hnedú','To je dôkaz s KMnO₄.'],'zmodrie','nič'],x:'Bróm sa naviaže na dvojitú väzbu → žltohnedá farba zmizne.'},
+// --- využitie: etén, PE, propylén ---
+{d:'e',s:'z',q:'Etén (etylén) je:',a:'bezfarebný horľavý plyn so sladkastou vôňou',w:['zelená kvapalina bez zápachu','nehorľavý plyn so štipľavým zápachom','biela tuhá látka'],x:'Etén: bezfarebný, plynný, horľavý, so sladkastou vôňou.'},
+{d:'e',s:'z',q:'Etén so vzduchom tvorí:',a:'výbušnú zmes',w:['vodu','nehorľavú hmlu','polyetylén samovoľne'],x:'V zošite: so vzduchom tvorí výbušnú zmes.'},
+{d:'m',s:'z',q:'Aké účinky má etén na človeka (podľa zošita)?',a:'narkotické',w:['žiadne','povzbudzujúce ako káva','liečivé na chrbát'],x:'Etén má narkotické účinky.'},
+{d:'e',s:'z',q:'Na čo sa etén používa?',a:'výroba polyetylénu, etanolu a pesticídov',w:['výroba skla a cementu','výroba kuchynskej soli','výroba ocele'],x:'Využitie eténu: polyetylén, etanol, pesticídy, bojová látka yperit, dozrievanie banánov.'},
+{d:'m',s:'z',q:'Ktorá bojová látka sa vyrába z eténu (podľa zošita)?',a:'yperit',w:['sarin','fosgén','slzný plyn'],x:'V zošite je medzi využitím eténu aj bojová látka yperit.'},
+{d:'e',s:'z',q:'Prečo sa etén používa pri banánoch?',a:'urýchľuje ich dozrievanie',w:['farbí ich na žlto','chráni ich pred hmyzom','dodá im sladkú chuť'],x:'Etén je rastlinný hormón – urýchľuje dozrievanie plodov.'},
+{d:'e',s:'z',q:'Polyetylén pri zohrievaní:',a:'mäkne',w:['tvrdne','vybuchne','mení farbu na modrú'],x:'Polyetylén zohrievaním mäkne.'},
+{d:'m',s:'z',q:'Aké vlastnosti má polyetylén?',a:'odolný voči vode, chemikáliám a úderu, elektroizolačný',w:['vedie elektrický prúd','rozpúšťa sa vo vode','je krehký ako sklo'],x:'PE: odolný voči vode a chemikáliám, elektroizolačné vlastnosti, odolný voči úderu.'},
+{d:'e',s:'z',q:'Z polyetylénu sa vyrábajú:',a:'fólie, tašky, nádoby, potrubia, hadice, obaly',w:['okenné sklá','kovové nosníky','tehly'],x:'PE – materiály dennej potreby: fólie, tašky, nádoby, potrubia, hadice, obaly na tovar.'},
+{d:'e',s:'z',q:'Propylén sa používa na výrobu:',a:'polypropylénu a acetónu',w:['polyetylénu a etanolu','PVC a teflónu','yperitu'],x:'Využitie propylénu: výroba polypropylénu a acetónu.'},
+// --- alkadiény ---
+{d:'e',s:'z',q:'Všeobecný vzorec alkadiénov:',a:'CₙH₂ₙ₋₂',w:[['CₙH₂ₙ','To sú alkény s jednou dvojitou väzbou.'],['CₙH₂ₙ₊₂','To sú alkány.'],'CₙHₙ'],x:'Alkadiény = alkény s dvoma dvojitými väzbami: CₙH₂ₙ₋₂.'},
+{d:'e',s:'z',q:'Alkadiény sú:',a:'alkény s dvoma dvojitými väzbami',w:['alkány s dvoma uhlíkmi','alkíny s dvoma trojitými väzbami','alkény s jednou dvojitou väzbou'],x:'Alka-DI-ény = dve dvojité väzby.'},
+{d:'m',s:'z',q:'Butadién je (podľa zošita):',a:'zdraviu škodlivý a prispieva k tvorbe smogu',w:['zdravý, pije sa','úplne neškodný','vzácny drahý kov'],x:'Butadién je zdraviu škodlivý, prispieva k tvorbe smogu – uniká zo spaľovacích motorov.'},
+{d:'m',s:'z',q:'Odkiaľ sa butadién dostáva do ovzdušia?',a:'zo spaľovacích motorov',w:['z morskej vody','zo stromov','z ľadovcov'],x:'Uniká zo spaľovacích motorov a prispieva k smogu.'},
+{d:'m',s:'z',q:'Butadién sa používa na výrobu:',a:'butadién-styrénového kaučuku',w:['polyetylénu','acetónu','skla'],x:'Využitie butadiénu: butadién-styrénový kaučuk.'},
+{d:'e',s:'z',q:'Izoprén je:',a:'2-metylbuta-1,3-dién',w:['buta-1,3-dién','2-metylpropén','penta-1,4-dién'],x:'Izoprén = 2-metylbuta-1,3-dién: CH₂=C(CH₃)–CH=CH₂.'},
+{d:'e',s:'z',q:'Izoprén je za bežných podmienok:',a:'bezfarebná prchavá kvapalina',w:['žltý plyn','tuhá biela látka','hnedá hustá kaša'],x:'Izoprén: bezfarebná prchavá kvapalina.'},
+{d:'m',s:'z',q:'Izoprén je v prírode súčasťou:',a:'terpénov (latex)',w:['bielkovín','kuchynskej soli','kostí'],x:'Význam: produkt rastlín – súčasť prírodných terpénov (latex).'},
+{d:'e',s:'z',q:'Čo sa vyrába z latexu (izoprénu)?',a:'rukavice, tesnenia',w:['sklo','oceľ','papier'],x:'Využitie: výroba latexu – rukavice, tesnenia a ďalšie gumené výrobky.'},
+{d:'e',s:'z',q:'CH₂=C=CH₂ (propa-1,2-dién) má dvojité väzby:',a:'kumulované',w:[['konjugované','Konjugované sú oddelené jednou jednoduchou väzbou (buta-1,3-dién).'],['izolované','Izolované sú oddelené aspoň dvoma jednoduchými väzbami (penta-1,4-dién).'],'žiadne'],x:'Kumulované = dvojité väzby hneď vedľa seba, na jednom uhlíku (=C=).'},
+{d:'e',s:'z',q:'CH₂=CH–CH=CH₂ (buta-1,3-dién) má dvojité väzby:',a:'konjugované',w:['kumulované','izolované','trojité'],x:'Konjugované = dvojité väzby sa striedajú s jednou jednoduchou väzbou: =C–C=.'},
+{d:'e',s:'z',q:'CH₂=CH–CH₂–CH=CH₂ (penta-1,4-dién) má dvojité väzby:',a:'izolované',w:['kumulované','konjugované','žiadne'],x:'Izolované = medzi dvojitými väzbami sú aspoň dve jednoduché väzby (je tam CH₂).'},
+{d:'m',s:'z',q:'Kumulované dvojité väzby sú:',a:'hneď vedľa seba – zdieľajú jeden uhlík (C=C=C)',w:['oddelené jednou jednoduchou väzbou','oddelené dvoma a viac jednoduchými väzbami','v dvoch rôznych molekulách'],x:'Kumulované: C=C=C (napr. propa-1,2-dién).'},
+{d:'m',s:'z',q:'Konjugované dvojité väzby sú:',a:'oddelené jednou jednoduchou väzbou (C=C–C=C)',w:['hneď vedľa seba (C=C=C)','oddelené dvoma a viac jednoduchými väzbami','spojené trojitou väzbou'],x:'Konjugované: C=C–C=C (napr. buta-1,3-dién).'},
+{d:'m',s:'z',q:'Izolované dvojité väzby sú:',a:'oddelené dvoma a viac jednoduchými väzbami',w:['hneď vedľa seba (C=C=C)','oddelené jednou jednoduchou väzbou','vždy na konci a na začiatku reťazca'],x:'Izolované: C=C–C–C=C (napr. penta-1,4-dién).'},
 // ===== NAVYŠE =====
-{d:'e',s:'n',q:'CH₂=CH₂ + Br₂ ⟶ ?',a:'Br–CH₂–CH₂–Br (1,2-dibrómetán)',w:['CH₃–CH₂–Br','CH₂=CH–Br + HBr','CH₃–CH₃'],x:'Halogenácia: oba atómy brómu sa naviažu na oba uhlíky dvojitej väzby.'},
-{d:'e',s:'n',q:'Odfarbenie brómovej vody dokazuje:',a:'násobnú väzbu',w:['prítomnosť vody','alkán','kyslík'],x:'Hnedý bróm sa naviaže na dvojitú väzbu a roztok sa odfarbí – ďalší dôkaz násobnej väzby.'},
+{d:'e',s:'z',q:'CH₂=CH₂ + Br₂ ⟶ ?',a:'CH₂Br–CH₂Br (1,2-dibrómetán)',w:['CH₃–CH₂–Br','CH₂=CH–Br + HBr','CH₃–CH₃'],x:'Halogenácia: oba atómy brómu sa naviažu na oba uhlíky dvojitej väzby.'},
+{d:'e',s:'z',q:'Odfarbenie brómovej vody dokazuje:',a:'násobnú väzbu',w:['prítomnosť vody','alkán','kyslík'],x:'Žltohnedá brómová voda sa odfarbí – bróm sa naviaže na dvojitú väzbu. Dôkaz násobnej väzby.'},
 {d:'m',s:'n',q:'Úplné horenie eténu: C₂H₄ + 3 O₂ ⟶ ?',a:'2 CO₂ + 2 H₂O',w:['2 CO + 2 H₂O','CO₂ + H₂O','2 C + 2 H₂O'],x:'Pri dokonalom horení uhľovodíkov vzniká CO₂ a voda. C₂H₄ + 3 O₂ → 2 CO₂ + 2 H₂O.'},
 {d:'h',s:'n',q:'Ktorý karbkatión je najstabilnejší?',a:'terciárny',w:['sekundárny','primárny','metylový'],x:'Stabilita: terciárny > sekundárny > primárny. Preto platí Markovnikov.'},
 {d:'m',s:'n',q:'CH₂=C(CH₃)–CH₃ + HCl ⟶ hlavný produkt?',a:'2-chlór-2-metylpropán',w:[['1-chlór-2-metylpropán','To by bolo anti-Markovnikovo. H ide na CH₂ (viac vodíkov).'],'2-chlórbután','2-metylpropán'],x:'H na CH₂=, Cl na uhlík s metylmi → terciárny karbkatión → 2-chlór-2-metylpropán.'},
-{d:'e',s:'n',q:'Etén v prírode funguje ako rastlinný hormón, ktorý:',a:'urýchľuje dozrievanie ovocia',w:['farbí listy na zeleno','spomaľuje rast koreňov navždy','premieňa vodu na víno'],x:'Etylén urýchľuje dozrievanie – preto banán vedľa avokáda urýchli jeho dozretie.'},
+{d:'e',s:'z',q:'Etén ako rastlinný hormón:',a:'urýchľuje dozrievanie plodov a spôsobuje opadávanie listov a plodov',w:['farbí listy na zeleno','spomaľuje rast koreňov navždy','premieňa vodu na víno'],x:'V zošite: rastlinný hormón – urýchľuje dozrievanie plodov, spôsobuje opadávanie listov a plodov. (Preto banán vedľa avokáda urýchli jeho dozretie.)'},
 {d:'m',s:'n',q:'Z tetrafluóreténu (CF₂=CF₂) vzniká:',a:'teflón (PTFE)',w:['PVC','polystyrén','silón'],x:'Polymerizáciou CF₂=CF₂ vzniká polytetrafluóretén = teflón (panvice).'},
 {d:'m',s:'n',q:'Pri halogenácii alkénu (Br₂) vzniká:',a:'dihalogénderivát – na susedných uhlíkoch',w:['monohalogénderivát','alkán a HBr','alkín'],x:'Br₂ sa naviaže na oba uhlíky dvojitej väzby → 1,2-dibróm-derivát.'},
 {d:'h',s:'n',q:'Prečo s HCl (s peroxidom) neplatí Kharaschovo pravidlo, ale s HBr áno?',a:'antimarkovnikova radikálová adícia funguje prakticky len s HBr',w:['HCl je ťažší ako HBr','peroxid sa s HCl nerozpadne na radikály nikdy','lebo HCl je plyn'],x:'Efekt peroxidu (Kharasch) sa prejavuje len pri HBr – pri HCl a HI radikálová reťaz neprebieha.'},
@@ -1796,9 +1871,69 @@ function genBackQ(diff, extra) {
   return null;
 }
 
+
+/* ---------- typ diénu (kumulovaný / konjugovaný / izolovaný) ---------- */
+const DTYPE = { kum: 'kumulované', konj: 'konjugované', izol: 'izolované' };
+const DWHY = {
+  kum: 'Dvojité väzby sú hneď vedľa seba na jednom uhlíku (C=C=C) → kumulované.',
+  konj: 'Medzi dvojitými väzbami je presne jedna jednoduchá väzba (C=C–C=C) → konjugované.',
+  izol: 'Medzi dvojitými väzbami sú aspoň dve jednoduché väzby (C=C–C–C=C) → izolované.'
+};
+function genDieneQ() {
+  for (let t = 0; t < 60; t++) {
+    const type = pick(['kum', 'konj', 'izol']);
+    const L = 3 + Math.floor(Math.random() * 5);
+    const gap = type === 'kum' ? 1 : type === 'konj' ? 2 : 3 + Math.floor(Math.random() * 2);
+    if (L - 1 < 1 + gap) continue;
+    const p1 = 1 + Math.floor(Math.random() * (L - 1 - gap));
+    const subs = L >= 5 && Math.random() < 0.4 ? [{ pos: 2 + Math.floor(Math.random() * (L - 2)), type: 'metyl' }] : [];
+    const m = C.makeMol('chain', { L, dbs: [p1, p1 + gap], subs }, 'medium');
+    if (!m || m.parts.db.length !== 2) continue;
+    const d = m.parts.db[1] - m.parts.db[0];
+    const real = d === 1 ? 'kum' : d === 2 ? 'konj' : 'izol';
+    if (root.ChemRender && !root.ChemRender.prepare(m)) continue;
+    const svg = root.ChemRender ? root.ChemRender.render(m) : null;
+    const opts = ['kum', 'konj', 'izol'].map(k => ({ text: DTYPE[k], ok: k === real, why: k === real ? null : DWHY[real] }));
+    opts.push({ text: 'žiadne – nie je to dién', why: 'Sú tam dve dvojité väzby, takže to je dién (' + m.name + ').' });
+    return {
+      custom: true, gen: true, diff: 'medium', ask: 'Aké sú dvojité väzby v tomto diéne?', svg,
+      text: svg ? null : m.name, opts: shuffle(opts), answer: DTYPE[real],
+      expl: [DWHY[real], 'Látka: ' + m.name + '.']
+    };
+  }
+  return null;
+}
+
+/* ---------- štiepenie kyslým KMnO₄ ---------- */
+const OXI = [
+  ['CH₃–CH=CH–CH₃', 'but-2-én', '2× kyselina etánová (octová)', '2 CH₃–COOH', ['CH₃–CH(OH)–CH(OH)–CH₃', 'CH₃–COOH + CH₃–CH₂–COOH', 'CH₃–CO–CH₃ + CO₂']],
+  ['CH₃–CH=CH–CH₂–CH₃', 'pent-2-én', 'kyselina etánová + kyselina propánová', 'CH₃–COOH + CH₃–CH₂–COOH', ['2 CH₃–CH₂–COOH', 'CH₃–CH(OH)–CH(OH)–CH₂–CH₃', '2 CH₃–COOH']],
+  ['CH₃–CH₂–CH=CH–CH₂–CH₃', 'hex-3-én', '2× kyselina propánová', '2 CH₃–CH₂–COOH', ['CH₃–COOH + CH₃–CH₂–CH₂–COOH', 'CH₃–CH₂–CH(OH)–CH(OH)–CH₂–CH₃', '2 CH₃–COOH']],
+  ['CH₃–CH=CH–CH₂–CH₂–CH₃', 'hex-2-én', 'kyselina etánová + kyselina butánová', 'CH₃–COOH + CH₃–CH₂–CH₂–COOH', ['2 CH₃–CH₂–COOH', 'CH₃–CH(OH)–CH(OH)–CH₂–CH₂–CH₃', 'CH₃–COOH + CH₃–CH₂–COOH']],
+  ['CH₃–C(CH₃)=CH–CH₃', '2-metylbut-2-én', 'acetón (propán-2-ón) + kyselina etánová', 'CH₃–CO–CH₃ + CH₃–COOH', ['2 CH₃–COOH + CH₃–COOH', 'CH₃–C(OH)(CH₃)–CH(OH)–CH₃', 'CH₃–CH₂–COOH + CH₃–COOH']],
+  ['CH₃–C(CH₃)=C(CH₃)–CH₃', '2,3-dimetylbut-2-én', '2× acetón (propán-2-ón)', '2 CH₃–CO–CH₃', ['2 CH₃–CH₂–COOH', 'CH₃–C(OH)(CH₃)–C(OH)(CH₃)–CH₃', 'CH₃–CO–CH₃ + CH₃–COOH']],
+  ['CH₃–C(CH₃)=CH–CH₂–CH₃', '2-metylpent-2-én', 'acetón (propán-2-ón) + kyselina propánová', 'CH₃–CO–CH₃ + CH₃–CH₂–COOH', ['CH₃–CO–CH₃ + CH₃–COOH', 'CH₃–C(OH)(CH₃)–CH(OH)–CH₂–CH₃', '2 CH₃–CH₂–COOH']]
+];
+function genOxiQ() {
+  const [f, nm, prodName, prodLin, wr] = pick(OXI);
+  const lin = Math.random() < 0.6;
+  const opts = [{ text: lin ? prodLin : prodName, ok: true }];
+  wr.forEach(w => {
+    let why = 'Pozri sa, kde je dvojitá väzba – tam sa molekula roztrhne a oba konce sa zoxidujú.';
+    if (w.includes('(OH)')) why = 'Diol vzniká so zriedeným KMnO₄ v zásaditom prostredí. Kyslý konc. KMnO₄ za tepla väzbu rozštiepi.';
+    opts.push({ text: w, why });
+  });
+  return {
+    custom: true, gen: true, diff: 'hard', ask: 'Čo vznikne?',
+    eq: { lhs: f + ' + KMnO₄', cond: 'H⁺, teplo', sub: nm },
+    opts: shuffle(lin ? opts : [opts[0]].concat(opts.slice(1))), answer: lin ? prodLin : prodName,
+    expl: ['Kyslý konc. KMnO₄ za tepla rozštiepi väzbu C=C.', 'Uhlík s vodíkom → –COOH (kyselina), uhlík bez vodíka (dva alkyly) → C=O (ketón).', 'Produkt: ' + prodName + ' (' + prodLin + ').']
+  };
+}
+
 function genReaction(diff, extra) {
   const x = Math.random();
-  const q = x < 0.5 ? genForward(diff, extra) : x < 0.75 ? genReagentQ(diff, extra) : genBackQ(diff, extra);
+  const q = x < 0.38 ? genForward(diff, extra) : x < 0.58 ? genReagentQ(diff, extra) : x < 0.76 ? genBackQ(diff, extra) : x < 0.9 ? genDieneQ() : (diff === 'e' ? genDieneQ() : genOxiQ());
   return q || genForward(diff, extra);
 }
 
@@ -1834,7 +1969,23 @@ function buildTest(extra, diff, n) {
   return shuffle(qs).slice(0, n);
 }
 
-const api = { BANK, genReaction, buildTest, satName, addProduct, makeAlkene, alkLin };
+function oneQ(diff, extra, avoid) {
+  const want = diff === 'mix' ? null : DMAP[diff];
+  for (let t = 0; t < 30; t++) {
+    let q;
+    if (Math.random() < 0.55) {
+      const pool = BANK.filter(b => (extra || b.s === 'z') && (!want || b.d === want));
+      q = bankQ(pick(pool));
+    } else q = genReaction(want || 'mix', extra);
+    if (!q) continue;
+    const k = q.key || (q.answer + '|' + (q.text || (q.eq && q.eq.lhs) || q.ask));
+    if (avoid && avoid.has(k)) continue;
+    if (avoid) avoid.add(k);
+    return q;
+  }
+  return genReaction('mix', extra);
+}
+const api = { oneQ, BANK, genReaction, buildTest, satName, addProduct, makeAlkene, alkLin };
 root.ChemReact = api;
 if (typeof module !== 'undefined') module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);
@@ -1861,7 +2012,8 @@ const DIFF = {
   hard:   { lbl: 'Ťažké',  t: 'Prečo mi toto robíš', d: 'Polyény, vinyl a izopropyl, cyklodiény, cis/trans', e: '💀' },
   mix:    { lbl: 'Mix',    t: 'Chaos',               d: 'Všetko dokopy, náhodne', e: '🌪️' }
 };
-const TEST = { 1: 'Vzorec → názov', 2: 'Názov → vzorec', 3: 'Dopipiny, oboje!', 4: 'Reakcie – len zo zošita', 5: 'Reakcie – zošit + navyše' };
+const TEST = { 1: 'Vzorec → názov', 2: 'Názov → vzorec', 3: 'Dopipiny, oboje!', 4: 'Reakcie – len zo zošita', 5: 'Reakcie – zošit + navyše', 6: 'Moje hriechy', 7: 'Náhla smrť', 8: 'Bleskovka' };
+const TOPIC_LBL = { naz: 'Názvoslovie', rea: 'Reakcie' };
 const DIFF_R = { easy: 'Výroba, fyzikálne vlastnosti, polyméry, hydrogenácia', medium: 'Adície, Markovnikov, Kharasch, produkty reakcií', hard: 'Mechanizmy, karbkatióny, radikály, KMnO₄', mix: 'Všetko dokopy, náhodne' };
 const TOPICS = {
   naz: { lbl: 'Názvoslovie', e: '🏷️', t: 'Ako sa to dopipiny volá', tests: [
@@ -1936,7 +2088,7 @@ let S = null; // stav testu
 function show(id) {
   document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id));
   window.scrollTo(0, 0);
-  if (id === 'home') { mascot(null); renderWasted(); }
+  if (id === 'home') { mascot(null); renderWasted(); renderModes(); renderStreak(); }
   if (S && !S.over && id !== 'quiz') { S.over = true; addTotal((Date.now() - S.t0) / 1000); }
   ocinoHide();
 }
@@ -1949,11 +2101,31 @@ function renderTopics() {
   $('#topics').querySelectorAll('[data-topic]').forEach(b => b.addEventListener('click', () => { TOPIC = b.dataset.topic; try { localStorage.setItem('chemia_topic', TOPIC); } catch (e) {} renderTopics(); }));
   $('#tests').innerHTML = TOPICS[TOPIC].tests.map(([id, e, t, d]) => `<button class="big" data-test="${id}"><span class="badge">${e}</span><span class="bt">${t}</span><span class="bs">${d}</span></button>`).join('');
   $('#tests').querySelectorAll('[data-test]').forEach(b => b.addEventListener('click', () => openDiff(+b.dataset.test)));
+  renderModes();
 }
-renderTopics(); renderWasted();
+function renderModes() {
+  const el = document.getElementById('modes'); if (!el) return;
+  const ns = loadSins().filter(x => x.topic === TOPIC).length;
+  const bst = k => { try { return +localStorage.getItem('chemia_best_' + k + '_' + TOPIC) || 0; } catch (e) { return 0; } };
+  el.innerHTML = `<p class="pickt" style="margin-top:6px">Špeciálne režimy (${TOPIC_LBL[TOPIC]})</p>
+    <button class="big mode" data-mode="sins"${ns ? '' : ' disabled'}><span class="badge">😈</span><span class="bt">Moje hriechy <span class="cnt">${ns}</span></span><span class="bs">${ns ? 'Otázky, ktoré si posrala. Kým ich 2× netrafíš, nedajú ti pokoj.' : 'Zatiaľ žiadne hriechy. Podozrivé.'}</span></button>
+    <div class="row2">
+      <button class="big mode" data-mode="sd"><span class="badge">💀</span><span class="bt">Náhla smrť</span><span class="bs">Jedna chyba a koniec. Ako v živote. Rekord: ${bst('sd')}</span></button>
+      <button class="big mode" data-mode="blitz"><span class="badge">⚡</span><span class="bt">Bleskovka</span><span class="bs">60 sekúnd. Klikaj, kým ti nezhorí mozog. Rekord: ${bst('blitz')}</span></button>
+    </div>`;
+  el.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => startMode(b.dataset.mode)));
+}
+setTimeout(() => { renderTopics(); renderWasted(); renderStreak(); }, 0);
+setTimeout(() => {
+  try {
+    const t = dayStr(new Date()), shown = localStorage.getItem('chemia_broke_shown');
+    const b = lastBroken();
+    if (b >= 2 && shown !== t) { localStorage.setItem('chemia_broke_shown', t); ocino('mock', 'Séria ' + b + ' dní v kýbli. Vedel som to.', 5000); }
+  } catch (e) {}
+}, 1200);
 $('#btnHist').addEventListener('click', () => { renderHist(); show('history'); });
 $('#btnCheat').addEventListener('click', () => show('cheat'));
-$('#btnAgain').addEventListener('click', () => startTest(S.test, S.diff));
+$('#btnAgain').addEventListener('click', () => S.mode && S.mode !== 'normal' ? (TOPIC = S.topic, startMode(S.mode)) : startTest(S.test, S.diff));
 
 function openDiff(test) {
   $('#diffTitle').textContent = TEST[test];
@@ -1964,14 +2136,17 @@ function openDiff(test) {
 }
 
 /* ---------- tvorba otázok ---------- */
-function buildQuestion(test, diff, avoid) {
+function buildQuestion(test, diff, avoid, noTyped) {
   const m = C.generate(diff, avoid);
   if (!m) return null;
   avoid.add(m.name);
   const dir = test === 3 ? (Math.random() < 0.5 ? 1 : 2) : test;
+  return qFromMol(dir, m, noTyped);
+}
+function qFromMol(dir, m, noTyped) {
   const q = { test: dir, m, diff: m.diff };
   if (dir === 1) {
-    q.typed = Math.random() < TYPED_SHARE[m.diff];
+    q.typed = !noTyped && Math.random() < TYPED_SHARE[m.diff];
     if (!q.typed) {
       const ds = C.pickDistractors(m, 3);
       q.opts = C.shuffle([{ text: m.name, ok: true }, ...ds.map(d => ({ text: d.text, why: d.why }))]);
@@ -1990,9 +2165,97 @@ function startTest(test, diff) {
   const avoid = new Set(); let qs = [];
   if (test >= 4) qs = RX.buildTest(test === 5, diff, N_Q).map(q => Object.assign(q, { test: 'r', time: TIME.r[q.diff] }));
   else for (let i = 0; i < N_Q; i++) { const q = buildQuestion(test, diff, avoid); if (q) qs.push(q); }
-  S = { test, diff, qs, i: 0, t0: Date.now(), ans: 0, score: 0, streak: 0, best: 0, correct: 0, half: 0, mistakes: [] };
+  S = { mode: 'normal', topic: test >= 4 ? 'rea' : 'naz', test, diff, qs, i: 0, t0: Date.now(), ans: 0, score: 0, streak: 0, best: 0, correct: 0, half: 0, mistakes: [] };
   show('quiz');
   renderQ();
+}
+
+/* ---------- špeciálne režimy ---------- */
+function genAny(topic, diff, avoid, noTyped) {
+  if (topic === 'rea') { const q = RX.oneQ(diff, true, avoid); return Object.assign(q, { test: 'r', time: TIME.r[q.diff] }); }
+  return buildQuestion(Math.random() < 0.5 ? 1 : 2, diff, avoid, noTyped);
+}
+function sdLevel(i) { return i < 4 ? 'easy' : i < 9 ? 'medium' : 'hard'; }
+function startMode(mode) {
+  const topic = TOPIC, avoid = new Set();
+  let qs = [];
+  if (mode === 'sins') {
+    const list = C.shuffle(loadSins().filter(x => x.topic === topic)).slice(0, N_Q);
+    qs = list.map(sinToQ).filter(Boolean);
+    if (!qs.length) return;
+  } else if (mode === 'sd') qs = [genAny(topic, 'easy', avoid, true)];
+  else qs = [genAny(topic, 'mix', avoid, true), genAny(topic, 'mix', avoid, true)];
+  const test = mode === 'sins' ? 6 : mode === 'sd' ? 7 : 8;
+  S = { mode, topic, avoid, test, diff: 'mix', qs, i: 0, t0: Date.now(), ans: 0, score: 0, streak: 0, best: 0, correct: 0, half: 0, mistakes: [] };
+  show('quiz');
+  if (mode === 'blitz') { S.blitzEnd = performance.now() + 60000; startTimer(60, () => finish()); }
+  renderQ();
+}
+
+/* ---------- Moje hriechy ---------- */
+const SKEY = 'chemia_sins_v1';
+function loadSins() { try { return JSON.parse(localStorage.getItem(SKEY)) || []; } catch (e) { return []; } }
+function saveSins(a) { try { localStorage.setItem(SKEY, JSON.stringify(a.slice(0, 150))); } catch (e) {} }
+function sinKey(q) { return q.custom ? 'c|' + (q.key || q.answer + '|' + (q.text || (q.eq && q.eq.lhs) || q.ask)) : 'm|' + q.test + '|' + q.m.name; }
+function addSin(q) {
+  const a = loadSins(), k = sinKey(q), old = a.find(x => x.k === k);
+  if (old) { old.hits = 0; old.ts = Date.now(); saveSins(a); return; }
+  let e;
+  if (q.custom) { const c = Object.assign({}, q); delete c.done; delete c.time; delete c.test; e = { k, topic: 'rea', t: 'q', q: c }; }
+  else e = { k, topic: 'naz', t: 'mol', dir: q.test, kind: q.m.kind, spec: q.m.spec, diff: q.m.diff };
+  e.hits = 0; e.ts = Date.now();
+  a.unshift(e); saveSins(a);
+}
+function hitSin(q) {
+  const a = loadSins(), k = sinKey(q), i = a.findIndex(x => x.k === k);
+  if (i < 0) return false;
+  a[i].hits = (a[i].hits || 0) + 1;
+  const gone = a[i].hits >= 2;
+  if (gone) a.splice(i, 1);
+  saveSins(a); return gone;
+}
+function sinToQ(e) {
+  try {
+    if (e.t === 'q') { const q = JSON.parse(JSON.stringify(e.q)); q.opts = C.shuffle(q.opts); return Object.assign(q, { test: 'r', time: TIME.r[q.diff] }); }
+    const m = C.makeMol(e.kind, JSON.parse(JSON.stringify(e.spec)), e.diff); if (!m || !R.prepare(m)) return null;
+    return qFromMol(e.dir, m, false);
+  } catch (er) { return null; }
+}
+
+/* ---------- denná séria ---------- */
+const DKEY = 'chemia_days_v1';
+const dayStr = d => { const z = n => String(n).padStart(2, '0'); return d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate()); };
+function loadDays() { try { return JSON.parse(localStorage.getItem(DKEY)) || []; } catch (e) { return []; } }
+function streakDays() {
+  const set = new Set(loadDays()); const d = new Date();
+  if (!set.has(dayStr(d))) d.setDate(d.getDate() - 1);
+  let n = 0; while (set.has(dayStr(d))) { n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+function markToday() {
+  const a = loadDays(), t = dayStr(new Date());
+  if (a.includes(t)) return false;
+  a.push(t); try { localStorage.setItem(DKEY, JSON.stringify(a.slice(-400))); } catch (e) {}
+  return true;
+}
+const STREAK_OC = n => n >= 30 ? n + ' dní v kuse. Odovzdávam ti rodičovské práva.' : n >= 14 ? n + ' dní! Už to nie je náhoda, to je diagnóza.' : n >= 7 ? 'Týždeň v kuse? Volám doktora.' : n >= 5 ? n + ' dní za sebou? Kto ťa uniesol?' : n >= 3 ? n + ' dni za sebou. Si chorá?' : 'Dva dni za sebou. Náhoda, určite.';
+function lastBroken() {
+  // vráti dĺžku série, ktorá skončila predvčerom alebo skôr (ak včera nehrala)
+  const set = new Set(loadDays()); const d = new Date();
+  if (set.has(dayStr(d))) return 0;
+  d.setDate(d.getDate() - 1); if (set.has(dayStr(d))) return 0;
+  const all = loadDays().sort(); if (!all.length) return 0;
+  const last = new Date(all[all.length - 1] + 'T12:00:00'); let n = 0;
+  while (set.has(dayStr(last))) { n++; last.setDate(last.getDate() - 1); }
+  return n;
+}
+function renderStreak() {
+  const el = document.getElementById('streakBox'); if (!el) return;
+  const n = streakDays(), today = loadDays().includes(dayStr(new Date()));
+  const w = n === 1 ? 'deň' : n >= 2 && n <= 4 ? 'dni' : 'dní';
+  const sub = !n ? 'Zatiaľ nula. Začni dnes, nech je čo kaziť.' : today ? (n >= 7 ? 'Ty už si závislá. Na chémii. Fuj.' : n >= 3 ? 'Drží sa to. Zatiaľ.' : 'Dnes splnené. Zajtra znova, inak zhorí.') : 'Dnes si ešte nehrala – o polnoci séria zhorí!';
+  el.className = 'streak-hero' + (n ? ' on' : '') + (n && !today ? ' warn' : '');
+  el.innerHTML = `<div class="sh-fire">🔥</div><div class="sh-num">${n}</div><div class="sh-txt"><b>prejebaných dní za sebou</b><small>${sub}</small></div>`;
 }
 
 /* ---------- časovač ---------- */
@@ -2038,8 +2301,10 @@ function startTest(test, diff) {
   setTimeout(size, 0);
 })();
 let tInt = null, tStart = 0;
-function startTimer(sec) {
+let tEnd = null;
+function startTimer(sec, onEnd) {
   stopTimer();
+  tEnd = onEnd || null;
   tStart = performance.now();
   const bar = $('#timerBar'), box = $('#timer');
   box.className = 'timer';
@@ -2048,7 +2313,7 @@ function startTimer(sec) {
     bar.style.width = (left * 100) + '%';
     box.className = 'timer' + (left < 0.15 ? ' crit' : left < 0.35 ? ' warn' : '');
     const tw = document.getElementById('twrap'); if (tw) { tw.classList.toggle('burn', left < 0.35); tw.classList.toggle('burn2', left < 0.15); }
-    if (el >= sec) { stopTimer(); answer(null, true); }
+    if (el >= sec) { stopTimer(); if (tEnd) tEnd(); else answer(null, true); }
   };
   tick(); tInt = setInterval(tick, 100);
 }
@@ -2057,7 +2322,11 @@ const elapsed = () => (performance.now() - tStart) / 1000;
 
 /* ---------- otázka ---------- */
 function header() {
-  $('#qNum').innerHTML = `Otázka ${S.i + 1}/${S.qs.length} <span class="muted">· ${DIFF[S.qs[S.i].diff].lbl}</span>`;
+  const dl = DIFF[S.qs[S.i].diff] ? DIFF[S.qs[S.i].diff].lbl : '';
+  if (S.mode === 'sd') $('#qNum').innerHTML = `💀 ${S.i + 1}. otázka <span class="muted">· rekord ${modeBest('sd')}</span>`;
+  else if (S.mode === 'blitz') $('#qNum').innerHTML = `⚡ ${S.correct} správne <span class="muted">· rekord ${modeBest('blitz')}</span>`;
+  else if (S.mode === 'sins') $('#qNum').innerHTML = `😈 Hriech ${S.i + 1}/${S.qs.length} <span class="muted">· ${dl}</span>`;
+  else $('#qNum').innerHTML = `Otázka ${S.i + 1}/${S.qs.length} <span class="muted">· ${dl}</span>`;
   $('#qScore').textContent = S.score + ' b';
   $('#qStreak').textContent = S.streak >= 2 ? '🔥' + S.streak : '';
 }
@@ -2070,7 +2339,7 @@ function renderQ() {
   if (q.custom) {
     $('#prompt').innerHTML = `<p class="ask">${esc(q.ask)}</p>` + (q.eq
       ? `<div class="rx"><span${q.eq.lhs === '?' ? ' class="qm"' : ''}>${esc(q.eq.lhs)}</span><span class="arrow">${q.eq.cond ? `<small>${esc(q.eq.cond)}</small>` : ''}⟶</span><span class="${q.eq.rhs ? '' : 'qm'}">${esc(q.eq.rhs || '?')}</span></div><div class="rxsub">${esc(q.eq.sub)}</div>`
-      : `<div class="qtext">${esc(q.text)}</div>`);
+      : q.svg ? `<div class="paper">${q.svg}</div>` : `<div class="qtext">${esc(q.text)}</div>`);
   } else if (q.test === 1) {
     $('#prompt').innerHTML = `<p class="ask">${q.typed ? 'Napíš názov tejto látky:' : 'Ako sa volá táto látka?'}</p><div class="paper">${q.svg}</div>`;
   } else {
@@ -2097,7 +2366,7 @@ function renderQ() {
       `<button class="opt c${i}${f ? ' f' : ''}" data-i="${i}"><span class="shp">${SHAPES[i]}</span>${f ? `<div class="paper">${o.svg}</div>` : `<span>${esc(o.text)}</span>`}</button>`).join('') + '</div>';
     A.querySelectorAll('.opt').forEach(b => b.addEventListener('click', () => answer(+b.dataset.i)));
   }
-  startTimer(q.time);
+  if (S.mode !== 'blitz') startTimer(q.time);
 }
 
 /* ---------- vyhodnotenie ---------- */
@@ -2105,8 +2374,9 @@ function answer(choice, timeout) {
   const q = S.qs[S.i];
   if (q.done) return;
   q.done = true;
-  stopTimer();
-  const t = Math.min(elapsed(), q.time);
+  const blitz = S.mode === 'blitz';
+  if (!blitz) stopTimer();
+  const t = blitz ? 0 : Math.min(elapsed(), q.time);
   S.ans += t;
   let verdict = 'wrong', why = null, note = '', yours = '';
   if (timeout) verdict = 'timeout';
@@ -2135,6 +2405,9 @@ function answer(choice, timeout) {
     S.mistakes.push({ q, yours: timeout ? '(čas vypršal)' : (yours || '(nič)') });
   }
   S.score += pts;
+  const goodV = verdict === 'ok' || verdict === 'half';
+  let sinGone = false;
+  if (goodV) sinGone = hitSin(q); else addSin(q);
   header();
 
   // označenie možností
@@ -2151,8 +2424,13 @@ function answer(choice, timeout) {
     document.querySelectorAll('#answers button').forEach(b => b.disabled = true);
   }
 
-  const good = verdict === 'ok' || verdict === 'half';
+  const good = goodV;
   mascot(good ? 'ok' : 'boom');
+  if (blitz) {
+    if (!good) { const fl = document.getElementById('flash'); if (fl) { fl.classList.remove('on'); void fl.offsetWidth; fl.classList.add('on'); } }
+    setTimeout(() => { if (S && S.mode === 'blitz' && !S.over) next(); }, good ? 350 : 900);
+    return;
+  }
   if (!good) {
     const qz = document.getElementById('quiz'); qz.classList.remove('shake'); void qz.offsetWidth; qz.classList.add('shake');
     const fl = document.getElementById('flash'); if (fl) { fl.classList.remove('on'); void fl.offsetWidth; fl.classList.add('on'); }
@@ -2166,6 +2444,7 @@ function answer(choice, timeout) {
   else if (verdict === 'timeout') { head = '<span class="stamp">ČAS ⏰</span>'; snark = pick(TIMEOUT); cls = 'bad'; }
   else { head = '<span class="stamp">ZLE ✗</span>'; snark = pick(BAD); cls = 'bad'; }
   if (good && STREAK[S.streak]) snark = STREAK[S.streak];
+  if (sinGone) snark = 'Hriech odpustený – vypadol zo zoznamu. 😇';
   if (verdict === 'wrong') { ocino('mock', ocPick(q.custom ? OC_BAD_R : OC_BAD)); snark = ''; }
   else if (verdict === 'timeout') { ocino('yawn', ocPick(OC_TIME)); snark = ''; }
 
@@ -2181,7 +2460,9 @@ function answer(choice, timeout) {
   } else {
     html += `<details class="more"><summary>Ukáž rozbor</summary><div class="explain"><ul>${bd}</ul></div></details>`;
   }
-  html += `<button class="primary" id="next">${S.i + 1 < S.qs.length ? 'Ďalej →' : 'Výsledok →'}</button></div>`;
+  const last = S.mode === 'sd' ? !good : S.i + 1 >= S.qs.length;
+  if (S.mode === 'sd' && !good) html += `<div class="ans" style="margin-top:8px">💀 Koniec. Prežila si <b>${S.correct}</b> ${S.correct === 1 ? 'otázku' : S.correct < 5 && S.correct ? 'otázky' : 'otázok'}.</div>`;
+  html += `<button class="primary" id="next">${last ? 'Výsledok →' : 'Ďalej →'}</button></div>`;
   $('#feedback').innerHTML = html;
   const nx = $('#next');
   nx.addEventListener('click', next);
@@ -2189,16 +2470,30 @@ function answer(choice, timeout) {
 }
 
 function next() {
+  if (S.mode === 'sd') {
+    const q = S.qs[S.i];
+    if (S.mistakes.length) { finish(); return; }
+    S.qs.push(genAny(S.topic, sdLevel(S.i + 1), S.avoid, true));
+  } else if (S.mode === 'blitz') {
+    if (performance.now() >= S.blitzEnd) { finish(); return; }
+    S.qs.push(genAny(S.topic, 'mix', S.avoid, true));
+  }
   S.i++;
   if (S.i < S.qs.length) { renderQ(); window.scrollTo(0, 0); }
   else finish();
 }
 
 /* ---------- výsledok ---------- */
+function modeBest(m) { try { return +localStorage.getItem('chemia_best_' + m + '_' + (S ? S.topic : TOPIC)) || 0; } catch (e) { return 0; } }
+function setModeBest(m, v) { try { localStorage.setItem('chemia_best_' + m + '_' + S.topic, String(v)); } catch (e) {} }
 function finish() {
   stopTimer();
+  if (S.finished) return; S.finished = true;
   const dur = Math.round((Date.now() - S.t0) / 1000), ansDur = Math.round(S.ans);
   if (!S.over) { S.over = true; addTotal(dur); }
+  const newDay = markToday(), stDays = streakDays();
+  if (S.mode === 'blitz') { const cur = S.qs[S.i]; if (cur && !cur.done) S.qs.pop(); }
+  if (S.mode === 'sd' || S.mode === 'blitz') { finishSpecial(dur, newDay, stDays); return; }
   const tot = S.qs.length, pct = Math.round(100 * (S.correct + S.half * 0.5) / tot);
   let msg;
   if (pct === 100) msg = 'Gratulujem, si oficiálne chemička. Je mi ťa ľúto. 🧪';
@@ -2209,30 +2504,71 @@ function finish() {
   const grade = pct >= 90 ? 1 : pct >= 75 ? 2 : pct >= 50 ? 3 : pct >= 30 ? 4 : 5;
   const gradeNote = { 1: 'no toto si odpísala', 2: 'skoro dobre, skoro', 3: 'trojka, ako sme sa dohodli', 4: 'no ja neviem, pozvi rodičov', 5: 'odovzdaj žiacku' }[grade];
   const hist = loadHist();
-  hist.unshift({ v: 2, ts: Date.now(), test: S.test, diff: S.diff, score: S.score, correct: S.correct, half: S.half, total: tot, dur });
+  hist.unshift({ v: 2, ts: Date.now(), test: S.test, topic: S.topic, diff: S.diff, score: S.score, correct: S.correct, half: S.half, total: tot, dur });
   saveHist(hist);
   mascot(pct >= 50 ? 'ok' : 'boom');
-  $('#resultBox').innerHTML = '<div class="mwrap">' + document.querySelector('#home .mascot').outerHTML + '</div>' + `<div class="stat">${TEST[S.test]} · ${DIFF[S.diff].lbl} – „${DIFF[S.diff].t}“</div>
+  $('#resultBox').innerHTML = '<div class="mwrap">' + document.querySelector('#home .mascot').outerHTML + '</div>' + `<div class="stat">${S.mode === 'sins' ? '😈 Moje hriechy · ' + TOPIC_LBL[S.topic] : TEST[S.test] + ' · ' + DIFF[S.diff].lbl + ' – „' + DIFF[S.diff].t + '“'}</div>
     <div class="grade"><div class="gnum"><u>${grade}</u>${grade >= 3 ? '?!' : grade === 2 ? '?' : '!'}</div><div class="gnote">${gradeNote}</div><div class="gpts">${S.score} b</div></div>
     <div class="stat">${S.correct}/${tot} správne${S.half ? ` (+${S.half} s výhradou)` : ''} · ${pct} % · najdlhšia séria ${S.best}</div>
     <div class="stat">⏱ Test trval ${fmtDur(dur)} (z toho premýšľanie nad odpoveďami ${fmtDur(ansDur)})</div>
     <div class="stat">⏳ Prejebaný čas s touto posranou hrou celkovo: ${fmtLong(totalSec())}</div>
+    <div class="stat sres">🔥 Prejebaných dní za sebou: <b>${stDays}</b></div>
     <div class="msg">${msg}</div>`;
   let mh = '';
   if (S.mistakes.length) {
     mh = `<h2 style="margin-top:24px">Prehľad chýb</h2><p class="sub">Toto si ešte raz pozri. Áno, teraz.</p>`;
     for (const { q, yours } of S.mistakes) {
       mh += `<div class="mist">`;
-      if (q.custom) mh += `<div class="q">${q.eq ? esc(q.eq.lhs + ' ⟶ ' + (q.eq.rhs || '?')) + (q.eq.cond ? ' (' + esc(q.eq.cond) + ')' : '') : esc(q.text)}</div><div class="yours">Ty: ${esc(yours)}</div><div class="good">Správne: ${esc(q.answer)}</div>`;
+      if (q.custom) mh += `<div class="q">${q.eq ? esc(q.eq.lhs + ' ⟶ ' + (q.eq.rhs || '?')) + (q.eq.cond ? ' (' + esc(q.eq.cond) + ')' : '') : q.svg ? esc(q.ask) : esc(q.text)}</div>${q.svg ? `<div class="paper">${q.svg}</div>` : ''}<div class="yours">Ty: ${esc(yours)}</div><div class="good">Správne: ${esc(q.answer)}</div>`;
       else if (q.test === 1) mh += `<div class="paper">${q.svg}</div><div class="yours">Ty: ${esc(yours)}</div><div class="good">Správne: ${esc(q.m.name)}</div>`;
       else mh += `<div class="q">Hľadaný vzorec: <b>${esc(q.m.name)}</b></div><div class="paper">${q.opts.find(o => o.ok).svg}</div><div class="yours">Ty: ${esc(yours)}</div>`;
       mh += `</div>`;
     }
   } else mh = `<p class="empty">Žiadne chyby. Podozrivé.</p>`;
-  $('#mistakes').innerHTML = mh;
+  $('#mistakes').innerHTML = mistakesHtml();
   show('results');
   mascot(pct >= 50 ? 'ok' : 'boom');
-  if (S.correct >= 7) setTimeout(() => ocino('proud', ocPick(S.test >= 4 ? OC_PROUD_R : OC_PROUD), 7000), 500);
+  afterOcino(newDay, stDays, S.correct >= 7 ? ocPick(S.topic === 'rea' ? OC_PROUD_R : OC_PROUD) : null);
+}
+function afterOcino(newDay, stDays, proudLine) {
+  let delay = 500;
+  if (newDay && stDays >= 2) { setTimeout(() => ocino('proud', '🔥 ' + STREAK_OC(stDays), 4500), delay); delay += 5000; }
+  if (proudLine) setTimeout(() => ocino('proud', proudLine, 7000), delay);
+}
+function mistakesHtml() {
+  let mh = '';
+  if (S.mistakes.length) {
+    mh = `<h2 style="margin-top:24px">Prehľad chýb</h2><p class="sub">Toto si ešte raz pozri. Áno, teraz. (Všetko ide aj do 😈 Mojich hriechov.)</p>`;
+    for (const { q, yours } of S.mistakes) {
+      mh += `<div class="mist">`;
+      if (q.custom) mh += `<div class="q">${q.eq ? esc(q.eq.lhs + ' ⟶ ' + (q.eq.rhs || '?')) + (q.eq.cond ? ' (' + esc(q.eq.cond) + ')' : '') : q.svg ? esc(q.ask) : esc(q.text)}</div>${q.svg ? `<div class="paper">${q.svg}</div>` : ''}<div class="yours">Ty: ${esc(yours)}</div><div class="good">Správne: ${esc(q.answer)}</div>`;
+      else if (q.test === 1) mh += `<div class="paper">${q.svg}</div><div class="yours">Ty: ${esc(yours)}</div><div class="good">Správne: ${esc(q.m.name)}</div>`;
+      else mh += `<div class="q">Hľadaný vzorec: <b>${esc(q.m.name)}</b></div><div class="paper">${q.opts.find(o => o.ok).svg}</div><div class="yours">Ty: ${esc(yours)}</div>`;
+      mh += `</div>`;
+    }
+  } else mh = `<p class="empty">Žiadne chyby. Podozrivé.</p>`;
+  return mh;
+}
+function finishSpecial(dur, newDay, stDays) {
+  const m = S.mode, n = S.correct, old = modeBest(m), rec = n > old;
+  if (rec) setModeBest(m, n);
+  const hist = loadHist();
+  hist.unshift({ v: 2, ts: Date.now(), test: S.test, topic: S.topic, diff: 'mix', score: S.score, correct: n, half: S.half, total: S.qs.length, dur });
+  saveHist(hist);
+  const unit = x => x === 1 ? 'otázku' : x >= 2 && x <= 4 ? 'otázky' : 'otázok';
+  const big = m === 'sd' ? `💀 ${n}` : `⚡ ${n}`;
+  const note = m === 'sd' ? `prežila si ${n} ${unit(n)}` : `${n} správne za 60 sekúnd`;
+  const msg = rec ? (old ? `Nový rekord! Predtým ${old}. Nečakal som to.` : 'Prvý rekord. Odteraz ho budeš len kaziť.') : `Rekord je ${old}. Toto bolo ${n}. Hanba.`;
+  $('#resultBox').innerHTML = '<div class="mwrap">' + document.querySelector('#home .mascot').outerHTML + '</div>' + `<div class="stat">${m === 'sd' ? '💀 Náhla smrť' : '⚡ Bleskovka'} · ${TOPIC_LBL[S.topic]}</div>
+    <div class="grade"><div class="gnum">${big}${rec ? '!' : '?!'}</div><div class="gnote">${note}</div><div class="gpts">rekord: ${Math.max(old, n)}</div></div>
+    <div class="stat">⏱ Trvalo to ${fmtDur(dur)}</div>
+    <div class="stat">⏳ Prejebaný čas s touto posranou hrou celkovo: ${fmtLong(totalSec())}</div>
+    <div class="msg">${msg}</div>`;
+  $('#mistakes').innerHTML = mistakesHtml();
+  show('results');
+  mascot(rec ? 'ok' : 'boom');
+  afterOcino(newDay, stDays, null);
+  setTimeout(() => ocino(rec ? 'proud' : 'mock', rec ? 'Rekord? Kto ti napovedal?' : 'Rekord ' + old + '. Ty ' + n + '. Žuvačky nebudú.', 5000), newDay && stDays >= 2 ? 5600 : 600);
 }
 
 /* ---------- história ---------- */
@@ -2243,13 +2579,17 @@ function renderHist() {
   const best = {};
   for (const r of h) { const k = r.test + '|' + r.diff; if (!best[k] || r.score > best[k].score) best[k] = r; }
   let html = wasted + '<h3 style="margin:8px 0 0">Najlepšie skóre</h3><div class="best">';
-  for (const t of [1, 2, 3, 4, 5]) for (const d of Object.keys(DIFF)) {
+  for (const t of [1, 2, 3, 4, 5, 6]) for (const d of Object.keys(DIFF)) {
     const b = best[t + '|' + d]; if (!b) continue;
     html += `<div><small>${TEST[t]} · ${DIFF[d].lbl}</small><b>${b.score} b</b> <small>${b.correct}/${b.total}</small></div>`;
   }
+  for (const tp of ['naz', 'rea']) for (const [m, lbl] of [['sd', '💀 Náhla smrť'], ['blitz', '⚡ Bleskovka']]) {
+    let v = 0; try { v = +localStorage.getItem('chemia_best_' + m + '_' + tp) || 0; } catch (e) {}
+    if (v) html += `<div><small>${lbl} · ${TOPIC_LBL[tp]}</small><b>${v}</b> <small>rekord</small></div>`;
+  }
   html += '</div><h3 style="margin:8px 0">Všetky pokusy</h3>';
   const fmt = ts => { const d = new Date(ts); return d.toLocaleDateString('sk-SK') + ' ' + d.toLocaleTimeString('sk-SK', { hour: '2-digit', minute: '2-digit' }); };
-  for (const r of h) html += `<div class="hrow"><div>${TEST[r.test]} · ${DIFF[r.diff].lbl}<small>${fmt(r.ts)}${r.dur ? ' · ⏱ ' + fmtDur(r.dur) : ''}</small></div><div class="p">${r.score} b<small>${r.correct}/${r.total}${r.half ? ' +' + r.half + '½' : ''}</small></div></div>`;
+  for (const r of h) html += r.test >= 7 ? `<div class="hrow"><div>${TEST[r.test]} · ${TOPIC_LBL[r.topic] || ''}<small>${fmt(r.ts)}${r.dur ? ' · ⏱ ' + fmtDur(r.dur) : ''}</small></div><div class="p">${r.correct} ✓<small>${r.test === 7 ? 'prežila' : 'za 60 s'}</small></div></div>` : `<div class="hrow"><div>${TEST[r.test]} · ${DIFF[r.diff].lbl}<small>${fmt(r.ts)}${r.dur ? ' · ⏱ ' + fmtDur(r.dur) : ''}</small></div><div class="p">${r.score} b<small>${r.correct}/${r.total}${r.half ? ' +' + r.half + '½' : ''}</small></div></div>`;
   html += '<button class="danger" id="clr">Vymazať históriu</button>';
   $('#histBox').innerHTML = html;
   $('#clr').addEventListener('click', function () {
