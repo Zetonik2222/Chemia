@@ -377,7 +377,7 @@ body{background-image:radial-gradient(1200px 600px at 10% -10%, rgba(255,79,163,
 .twrap.burn .timer>i{background:linear-gradient(90deg,#ff2a00,#ff8a00,#ffcf3a)}
 
 </style>
-<script>window.CHEMIA_VERSION='04. 12. 2026 12:45'</script>
+<script>window.CHEMIA_VERSION='04. 12. 2026 13:31'</script>
 </head>
 <body>
 <div class="doodles" aria-hidden="true">
@@ -1720,11 +1720,14 @@ function alkLin(alk) {
   return linFormula(g, att, path, (x, y) => C.order(g, x, y));
 }
 
-function genForward(diff, extra) {
+function genForward(diff, extra, only) {
   for (let t = 0; t < 60; t++) {
-    const pool = Object.keys(RX).filter(k => (extra || !RX[k].extra) && (diff === 'mix' || RX[k].d === diff || (diff === 'h' && RX[k].d === 'm') || (diff === 'e' && k === 'HX')));
+    let pool = Object.keys(RX).filter(k => (extra || !RX[k].extra) && (diff === 'mix' || RX[k].d === diff || (diff === 'h' && RX[k].d === 'm') || (diff === 'e' && k === 'HX')));
+    if (only) pool = only.filter(k => RX[k]);
     const rk = pick(pool);
-    const spec = pick(diff === 'e' ? ALKENES.filter(s => s[0] === 'u' && s[1] <= 4) : ALKENES);
+    let specs = diff === 'e' ? ALKENES.filter(s => s[0] === 'u' && s[1] <= 4) : ALKENES;
+    if (only) specs = specs.filter(s => { const a = makeAlkene(s); if (!a) return false; let x = -1, y = -1; for (let i = 0; i < a.g.n && x < 0; i++) for (const [j, o] of a.g.adj[i]) if (o === 2 && j > i) { x = i; y = j; } return hOf(a.g, x) !== hOf(a.g, y); });
+    const spec = pick(specs);
     const alk = makeAlkene(spec); if (!alk) continue;
     const X = rk === 'HX' ? pick(['Cl', 'Br', 'I']) : rk === 'HBrP' ? 'Br' : rk === 'X2' ? pick(['Br', 'Cl']) : null;
     let corr, wrongs = [];
@@ -1933,8 +1936,130 @@ function genOxiQ() {
 
 function genReaction(diff, extra) {
   const x = Math.random();
-  const q = x < 0.38 ? genForward(diff, extra) : x < 0.58 ? genReagentQ(diff, extra) : x < 0.76 ? genBackQ(diff, extra) : x < 0.9 ? genDieneQ() : (diff === 'e' ? genDieneQ() : genOxiQ());
+  const q = x < 0.3 ? genForward(diff, extra) : x < 0.44 ? genReagentQ(diff, extra) : x < 0.56 ? genBackQ(diff, extra) : x < 0.66 ? genDieneQ() : x < 0.74 ? (diff === 'e' ? genDieneQ() : genOxiQ()) : x < 0.88 ? genVyroba(diff) : genRuleQ(diff);
   return q || genForward(diff, extra);
+}
+
+
+/* ================= VÝROBA ALKÉNOV ================= */
+const MET = {
+  deh: { lbl: 'katalytická dehydrogenácia alkánov', cond: 'kat., 800 °C', by: 'H₂', why: 'Z alkánu sa odštiepi vodík (H₂) – de-hydrogenácia. Podmienky: katalyzátor, 800 °C.' },
+  hyd: { lbl: 'hydrogenácia alkínov', cond: 'Pd, CaCO₃', by: '', why: 'Na alkín sa naviaže jedna molekula H₂ – trojitá väzba sa zmení na dvojitú. Katalyzátor Pd/CaCO₃ ju zastaví na alkéne.' },
+  deht: { lbl: 'dehydratácia alkoholov', cond: 'H₂SO₄, 200 °C', by: 'H₂O', why: 'Z alkoholu sa odštiepi voda (H₂O) – de-hydratácia. Podmienky: H₂SO₄, 200 °C.' }
+};
+const MET_WRONG = ['hydratácia alkénov', 'hydrogenácia alkénov', 'polymerizácia'];
+const MET_WHY = {
+  'katalytická dehydrogenácia alkánov': 'Dehydrogenácia odštiepi H₂ z alkánu. Pozri, čo je východisková látka a čo sa odštiepuje.',
+  'hydrogenácia alkínov': 'Hydrogenácia alkínu pridáva H₂ na trojitú väzbu. Tu však východisková látka nie je alkín.',
+  'dehydratácia alkoholov': 'Dehydratácia odštiepi vodu z alkoholu. Tu však východisková látka nie je alkohol.',
+  'hydratácia alkénov': 'Hydratácia vodu pridáva (alkén → alkohol). Tu alkén naopak vzniká.',
+  'hydrogenácia alkénov': 'Hydrogenácia alkénu z neho spraví alkán. Tu alkén naopak vzniká.',
+  'polymerizácia': 'Polymerizácia spája alkény do polymérov, alkén nevyrába.'
+};
+// [metóda, východisko, jeho názov, produkt alkén, jeho názov, obťažnosť, [zlé produkty: [text, prečo]]]
+const VYR = [
+  ['deh', 'CH₃–CH₃', 'etán', 'CH₂=CH₂', 'etén', 'e', [['CH≡CH + 2 H₂', 'Podľa zošita sa odštiepi jedna molekula H₂ a vznikne alkén, nie alkín.'], ['CH₃–CH₂–OH', 'Alkohol z alkánu dehydrogenáciou nevznikne.']]],
+  ['deh', 'CH₃–CH₂–CH₃', 'propán', 'CH₂=CH–CH₃', 'propén', 'e', [['CH≡C–CH₃ + 2 H₂', 'Odštiepi sa jedna molekula H₂ → jedna dvojitá väzba (alkén).'], ['CH₃–CH(OH)–CH₃', 'Alkohol z alkánu dehydrogenáciou nevznikne.']]],
+  ['deh', 'CH₃–CH(CH₃)–CH₃', '2-metylpropán', 'CH₂=C(CH₃)–CH₃', '2-metylpropén', 'm', [['CH₂=CH–CH₂–CH₃ + H₂', 'Uhlíková kostra sa nemení – rozvetvený alkán dá rozvetvený alkén.'], ['CH₃–C(OH)(CH₃)–CH₃', 'Alkohol z alkánu dehydrogenáciou nevznikne.']]],
+  ['deh', 'C₆H₁₂ (cyklohexán)', 'cyklohexán', 'C₆H₁₀ (cyklohexén)', 'cyklohexén', 'h', [['C₆H₆ (benzén) + 3 H₂', 'Podľa zošita sa odštiepi jedna molekula H₂ – vznikne jedna dvojitá väzba.'], ['C₆H₁₁–OH (cyklohexanol)', 'Alkohol z alkánu dehydrogenáciou nevznikne.']]],
+  ['hyd', 'CH≡CH', 'etín', 'CH₂=CH₂', 'etén', 'e', [['CH₃–CH₃', 'Toto by bola úplná hydrogenácia (2 H₂). Pd/CaCO₃ zastaví reakciu na alkéne.']]],
+  ['hyd', 'CH≡C–CH₃', 'propín', 'CH₂=CH–CH₃', 'propén', 'e', [['CH₃–CH₂–CH₃', 'Toto by bola úplná hydrogenácia (2 H₂). Pd/CaCO₃ zastaví reakciu na alkéne.']]],
+  ['hyd', 'CH≡C–CH₂–CH₃', 'but-1-ín', 'CH₂=CH–CH₂–CH₃', 'but-1-én', 'm', [['CH₃–CH=CH–CH₃', 'Dvojitá väzba zostane tam, kde bola trojitá – na C1.'], ['CH₃–CH₂–CH₂–CH₃', 'Úplná hydrogenácia by dala bután. Pd/CaCO₃ zastaví na alkéne.']]],
+  ['hyd', 'CH₃–C≡C–CH₃', 'but-2-ín', 'CH₃–CH=CH–CH₃', 'but-2-én', 'e', [['CH₂=CH–CH₂–CH₃', 'Dvojitá väzba zostane tam, kde bola trojitá – v strede (C2).'], ['CH₃–CH₂–CH₂–CH₃', 'Úplná hydrogenácia by dala bután. Pd/CaCO₃ zastaví na alkéne.']]],
+  ['hyd', 'CH₃–C≡C–CH₂–CH₃', 'pent-2-ín', 'CH₃–CH=CH–CH₂–CH₃', 'pent-2-én', 'm', [['CH₂=CH–CH₂–CH₂–CH₃', 'Dvojitá väzba zostane tam, kde bola trojitá – na C2.'], ['CH₃–CH₂–CH₂–CH₂–CH₃', 'Úplná hydrogenácia by dala pentán.']]],
+  ['hyd', 'CH₃–CH₂–C≡C–CH₂–CH₃', 'hex-3-ín', 'CH₃–CH₂–CH=CH–CH₂–CH₃', 'hex-3-én', 'm', [['CH₃–CH=CH–CH₂–CH₂–CH₃', 'Dvojitá väzba zostane tam, kde bola trojitá – na C3.'], ['CH₃–CH₂–CH₂–CH₂–CH₂–CH₃', 'Úplná hydrogenácia by dala hexán.']]],
+  ['hyd', 'CH≡C–CH₂–CH₂–CH₃', 'pent-1-ín', 'CH₂=CH–CH₂–CH₂–CH₃', 'pent-1-én', 'm', [['CH₃–CH=CH–CH₂–CH₃', 'Dvojitá väzba zostane tam, kde bola trojitá – na C1.'], ['CH₃–CH₂–CH₂–CH₂–CH₃', 'Úplná hydrogenácia by dala pentán.']]],
+  ['hyd', 'CH≡C–CH(CH₃)–CH₃', '3-metylbut-1-ín', 'CH₂=CH–CH(CH₃)–CH₃', '3-metylbut-1-én', 'h', [['CH₃–CH=C(CH₃)–CH₃', 'Dvojitá väzba zostane tam, kde bola trojitá – na C1, a metyl sa nehýbe.'], ['CH₃–CH₂–CH(CH₃)–CH₃', 'Úplná hydrogenácia by dala 2-metylbután.']]],
+  ['deht', 'CH₃–CH₂–OH', 'etanol', 'CH₂=CH₂', 'etén', 'e', [['CH₃–CH₃ + H₂O', 'Odštiepením vody vznikne dvojitá väzba, nie alkán.']]],
+  ['deht', 'CH₃–CH₂–CH₂–OH', 'propán-1-ol', 'CH₂=CH–CH₃', 'propén', 'e', [['CH₃–CH₂–CH₃ + H₂O', 'Odštiepením vody vznikne dvojitá väzba, nie alkán.']]],
+  ['deht', 'CH₃–CH(OH)–CH₃', 'propán-2-ol', 'CH₂=CH–CH₃', 'propén', 'm', [['CH₃–CH₂–CH₃ + H₂O', 'Odštiepením vody vznikne dvojitá väzba, nie alkán.'], ['CH₃–CO–CH₃ + H₂', 'Odštiepi sa voda (OH + H zo susedného uhlíka), nie vodík.']]],
+  ['deht', 'CH₃–C(OH)(CH₃)–CH₃', '2-metylpropán-2-ol', 'CH₂=C(CH₃)–CH₃', '2-metylpropén', 'h', [['CH₂=CH–CH₂–CH₃ + H₂O', 'Kostra sa nemení – z rozvetveného alkoholu vznikne rozvetvený alkén.'], ['CH₃–CH(CH₃)–CH₃ + H₂O', 'Odštiepením vody vznikne dvojitá väzba, nie alkán.']]],
+  ['deht', 'CH₃–CH₂–CH(OH)–CH₂–CH₃', 'pentán-3-ol', 'CH₃–CH=CH–CH₂–CH₃', 'pent-2-én', 'm', [['CH₂=CH–CH₂–CH₂–CH₃ + H₂O', 'Dvojitá väzba vznikne tam, kde bola OH skupina – medzi C2 a C3, nie na konci.'], ['CH₃–CH₂–CH₂–CH₂–CH₃ + H₂O', 'Odštiepením vody vznikne dvojitá väzba, nie alkán.']]],
+  ['deht', 'C₆H₁₁–OH (cyklohexanol)', 'cyklohexanol', 'C₆H₁₀ (cyklohexén)', 'cyklohexén', 'h', [['C₆H₁₂ (cyklohexán) + H₂O', 'Odštiepením vody vznikne dvojitá väzba, nie alkán.']]]
+];
+function vyrProd(v) { const m = MET[v[0]]; return v[3] + (m.by ? ' + ' + m.by : ''); }
+function genVyroba(diff) {
+  const D = diff === 'easy' || diff === 'e' ? 'e' : diff === 'hard' || diff === 'h' ? 'h' : diff === 'medium' || diff === 'm' ? 'm' : null;
+  const pool = VYR.filter(v => !D || v[5] === D || (D === 'h' && v[5] === 'm') || (D === 'm' && v[5] === 'e'));
+  const v = pick(pool), m = MET[v[0]];
+  const type = D === 'h' ? pick(['A', 'B', 'C', 'C']) : D === 'e' ? pick(['A', 'B']) : pick(['A', 'B', 'B', 'C']);
+  const lhs = v[1] + (v[0] === 'hyd' ? ' + H₂' : '');
+  const prod = vyrProd(v);
+  const expl = [m.why, 'Reakcia: ' + lhs + ' ⟶ (' + m.cond + ') ⟶ ' + prod + '. (' + v[2] + ' → ' + v[4] + ')'];
+  const dl = v[5] === 'e' ? 'easy' : v[5] === 'm' ? 'medium' : 'hard';
+  // zlé produkty
+  const wp = [];
+  if (v[0] === 'deh') wp.push([v[3] + ' + H₂O', 'Voda vzniká pri dehydratácii alkoholov. Z alkánu sa odštiepi vodík (H₂).']);
+  if (v[0] === 'deht') wp.push([v[3] + ' + H₂', 'Z alkoholu sa odštiepi voda (H₂O), nie vodík.']);
+  if (v[0] === 'hyd') wp.push([v[3] + ' + H₂', 'Vodík sa na alkín naviaže – nevzniká ako vedľajší produkt.']);
+  v[6].forEach(w => wp.push(w));
+  if (type === 'A') {
+    const opts = [{ text: m.lbl, ok: true }];
+    shuffle(Object.values(MET).map(x => x.lbl).filter(x => x !== m.lbl).concat(MET_WRONG)).slice(0, 3).forEach(x => opts.push({ text: x, why: MET_WHY[x] }));
+    return { custom: true, gen: true, diff: dl, ask: 'O akú reakciu ide?', eq: { lhs, cond: Math.random() < 0.5 ? m.cond : '', rhs: prod, sub: v[2] + ' → ' + v[4] }, opts: shuffle(opts), answer: m.lbl, expl, key: 'vA|' + v[1] };
+  }
+  if (type === 'B') {
+    const opts = [{ text: prod, ok: true }];
+    shuffle(wp).slice(0, 3).forEach(w => opts.push({ text: w[0], why: w[1] }));
+    return { custom: true, gen: true, diff: dl, ask: 'Doplň produkty:', eq: { lhs, cond: m.cond, sub: v[2] }, opts: shuffle(opts), answer: prod, expl, key: 'vB|' + v[1] };
+  }
+  // C: reakcia + produkty naraz
+  const otherM = pick(Object.values(MET).filter(x => x !== m).map(x => x.lbl).concat(MET_WRONG.slice(0, 2)));
+  const w1 = pick(wp);
+  const opts = [
+    { text: m.lbl + ': ' + prod, ok: true },
+    { text: m.lbl + ': ' + w1[0], why: 'Reakcia sedí, ale produkty nie. ' + w1[1] },
+    { text: otherM + ': ' + prod, why: 'Produkty sedia, ale reakcia nie. ' + MET_WHY[otherM] },
+    { text: otherM + ': ' + w1[0], why: 'Nesedí ani reakcia, ani produkty. ' + w1[1] }
+  ];
+  return { custom: true, gen: true, diff: dl, ask: 'O akú reakciu ide a čo vznikne?', eq: { lhs, cond: m.cond, sub: v[2] }, opts: shuffle(opts), answer: m.lbl + ': ' + prod, expl, key: 'vC|' + v[1] };
+}
+
+/* ================= MARKOVNIKOV vs. KHARASCH ================= */
+function genRuleQ(diff) {
+  for (let t = 0; t < 60; t++) {
+    let specs = diff === 'e' ? ALKENES.filter(s => s[0] === 'u' && s[1] <= 4) : ALKENES;
+    const alk = makeAlkene(pick(specs)); if (!alk) continue;
+    let a = -1, b = -1; for (let i = 0; i < alk.g.n && a < 0; i++) for (const [j, o] of alk.g.adj[i]) if (o === 2 && j > i) { a = i; b = j; }
+    if (hOf(alk.g, a) === hOf(alk.g, b)) continue;
+    const kind = pick(['mHX', 'mH2O', 'kh']);
+    const X = kind === 'mHX' ? pick(['Cl', 'Br', 'I']) : 'Br';
+    const p = kind === 'mH2O' ? addProduct(alk, 'markov', 'OH') : addProduct(alk, kind === 'kh' ? 'anti' : 'markov', X);
+    if (!p) continue;
+    const reag = kind === 'mH2O' ? 'H₂O' : 'H' + X;
+    const cond = kind === 'kh' ? 'R–O–O–R' : kind === 'mH2O' ? 'H₂SO₄' : '';
+    const ok = kind === 'kh' ? 'Kharaschovo (antimarkovnikovo)' : 'Markovnikovo';
+    const opts = [
+      { text: 'Markovnikovo', ok: ok === 'Markovnikovo', why: 'S peroxidom (R–O–O–R) neplatí Markovnikov, ale Kharasch: Br ide na uhlík s VIAC vodíkmi.' },
+      { text: 'Kharaschovo (antimarkovnikovo)', ok: ok !== 'Markovnikovo', why: 'Bez peroxidu platí Markovnikov: H ide na uhlík s viac vodíkmi, ' + (kind === 'mH2O' ? 'OH' : X) + ' na ten s menej.' },
+      { text: 'žiadne – na tom nezáleží', why: 'Alkén je nesymetrický (uhlíky dvojitej väzby majú rôzny počet vodíkov), takže na pravidle záleží.' }
+    ];
+    return {
+      custom: true, gen: true, diff: diff === 'e' ? 'easy' : diff === 'h' ? 'hard' : 'medium', ask: 'Podľa ktorého pravidla vznikol tento produkt?',
+      eq: { lhs: alkLin(alk) + ' + ' + reag, cond, rhs: p.lin, sub: alk.name + ' → ' + p.name },
+      opts: shuffle(opts), answer: ok,
+      expl: kind === 'kh' ? ['Peroxid R–O–O–R → radikálová adícia → Kharaschovo (antimarkovnikovo) pravidlo.', 'Br (ťažšia častica) sa viaže na uhlík s VIAC vodíkmi → ' + p.name + '.']
+        : ['Bez peroxidu → elektrofilná adícia → Markovnikovo pravidlo.', 'H sa viaže na uhlík s VIAC vodíkmi, ' + (kind === 'mH2O' ? 'OH' : X) + ' na uhlík s menej vodíkmi → ' + p.name + '.']
+    };
+  }
+  return null;
+}
+function genMK(diff) {
+  const d = diff === 'easy' ? 'e' : diff === 'medium' ? 'm' : diff === 'hard' ? 'h' : diff === 'mix' ? 'mix' : diff;
+  const x = Math.random();
+  if (x < 0.6) return genForward(d === 'mix' ? 'h' : d === 'e' ? 'm' : d, true, ['HX', 'H2O', 'HBrP']);
+  if (x < 0.85) return genRuleQ(d === 'mix' ? pick(['e', 'm', 'h']) : d);
+  return genReagentQ(d === 'mix' ? 'h' : d, false) || genRuleQ(d);
+}
+function buildFocus(kind, diff, n) {
+  const out = [], seen = new Set();
+  for (let t = 0; t < 200 && out.length < n; t++) {
+    const q = kind === 'vyr' ? genVyroba(diff) : genMK(diff);
+    if (!q) continue;
+    const k = q.key || (q.answer + '|' + (q.eq && q.eq.lhs) + '|' + q.ask);
+    if (seen.has(k)) continue; seen.add(k); out.push(q);
+  }
+  return out;
 }
 
 /* ================= SKLADANIE TESTU ================= */
@@ -1951,7 +2076,7 @@ function buildTest(extra, diff, n) {
   if (!want) chosen = shuffle(pool.slice());
   else for (const d of order[want]) chosen = chosen.concat(shuffle(pool.filter(b => b.d === d)));
   const qs = [];
-  const nGen = extra ? Math.round(n * 0.45) : 0;
+  const nGen = extra ? Math.round(n * 0.45) : 3;
   const nBank = n - nGen;
   // pri „navyše“ aspoň 2 otázky z navyše banky
   if (extra) {
@@ -1962,7 +2087,7 @@ function buildTest(extra, diff, n) {
   for (const b of chosen) { if (qs.length >= nBank) break; qs.push(bankQ(b)); }
   const gd = want || 'mix';
   for (let i = 0, t = 0; i < nGen && t < 80; t++) {
-    const q = genReaction(gd, true); if (!q) continue;
+    const q = extra ? genReaction(gd, true) : (i % 2 ? genVyroba(diff) : (Math.random() < 0.5 ? genRuleQ(want || 'm') : genForward(want === 'e' ? 'm' : (want || 'm'), false, ['HX', 'H2O', 'HBrP']))); if (!q) continue;
     if (qs.some(x => x.answer === q.answer)) continue;
     qs.push(q); i++;
   }
@@ -1985,7 +2110,7 @@ function oneQ(diff, extra, avoid) {
   }
   return genReaction('mix', extra);
 }
-const api = { oneQ, BANK, genReaction, buildTest, satName, addProduct, makeAlkene, alkLin };
+const api = { buildFocus, genVyroba, genMK, genRuleQ, oneQ, BANK, genReaction, buildTest, satName, addProduct, makeAlkene, alkLin };
 root.ChemReact = api;
 if (typeof module !== 'undefined') module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);
@@ -2012,7 +2137,8 @@ const DIFF = {
   hard:   { lbl: 'Ťažké',  t: 'Prečo mi toto robíš', d: 'Polyény, vinyl a izopropyl, cyklodiény, cis/trans', e: '💀' },
   mix:    { lbl: 'Mix',    t: 'Chaos',               d: 'Všetko dokopy, náhodne', e: '🌪️' }
 };
-const TEST = { 1: 'Vzorec → názov', 2: 'Názov → vzorec', 3: 'Dopipiny, oboje!', 4: 'Reakcie – len zo zošita', 5: 'Reakcie – zošit + navyše', 6: 'Moje hriechy', 7: 'Náhla smrť', 8: 'Bleskovka' };
+const TEST = { 1: 'Vzorec → názov', 2: 'Názov → vzorec', 3: 'Dopipiny, oboje!', 4: 'Reakcie – len zo zošita', 5: 'Reakcie – zošit + navyše', 6: 'Moje hriechy', 7: 'Náhla smrť', 8: 'Bleskovka', 9: 'Reakcie – výroba alkénov', 10: 'Reakcie – Markovnikov vs. Kharasch' };
+const DIFF_F = { easy: 'Jednoduché molekuly, jedna vec naraz', medium: 'Väčšie a rozvetvené molekuly', hard: 'Rozvetvené, cykly a „čo to je + čo vznikne“ naraz', mix: 'Všetko dokopy, náhodne' };
 const TOPIC_LBL = { naz: 'Názvoslovie', rea: 'Reakcie' };
 const DIFF_R = { easy: 'Výroba, fyzikálne vlastnosti, polyméry, hydrogenácia', medium: 'Adície, Markovnikov, Kharasch, produkty reakcií', hard: 'Mechanizmy, karbkatióny, radikály, KMnO₄', mix: 'Všetko dokopy, náhodne' };
 const TOPICS = {
@@ -2022,7 +2148,9 @@ const TOPICS = {
     [3, '🤬', 'Dopipiny, oboje!', 'Raz vzorec, raz názov. Chémia útočí zo všetkých strán a ty sa bráň, ako vieš.']] },
   rea: { lbl: 'Reakcie', e: '💥', t: 'Čo s čím a prečo a začo dopiče!', tests: [
     [4, '📒', 'Len zo zošita', 'Iba to, čo máš v zošite. Ak si sa na to nevyjebala.'],
-    [5, '📒➕', 'Zošit + navyše', 'Lebo chceš byť goat.']] }
+    [5, '📒➕', 'Zošit + navyše', 'Lebo chceš byť goat.'],
+    [9, '🏭', 'Výroba alkénov', '„Odkiaľ sa to svinstvo berie.“ Urči, o akú reakciu ide, a doplň produkty.'],
+    [10, '⚖️', 'Markovnikov vs. Kharasch', '„Kto má, tomu sa pridá.“ Doplň produkty podľa pravidiel.']] }
 };
 let TOPIC = 'naz';
 try { if (TOPICS[localStorage.getItem('chemia_topic')]) TOPIC = localStorage.getItem('chemia_topic'); } catch (e) {}
@@ -2130,7 +2258,7 @@ $('#btnAgain').addEventListener('click', () => S.mode && S.mode !== 'normal' ? (
 function openDiff(test) {
   $('#diffTitle').textContent = TEST[test];
   $('#diffList').innerHTML = Object.entries(DIFF).map(([k, d]) =>
-    `<button class="big" data-d="${k}"><span class="badge">${d.e}</span><span class="bt">${d.lbl} – „${d.t}“</span><span class="bs">${test >= 4 ? DIFF_R[k] : d.d}</span></button>`).join('');
+    `<button class="big" data-d="${k}"><span class="badge">${d.e}</span><span class="bt">${d.lbl} – „${d.t}“</span><span class="bs">${test >= 9 ? DIFF_F[k] : test >= 4 ? DIFF_R[k] : d.d}</span></button>`).join('');
   $('#diffList').querySelectorAll('[data-d]').forEach(b => b.addEventListener('click', () => startTest(test, b.dataset.d)));
   show('diff');
 }
@@ -2163,7 +2291,8 @@ function qFromMol(dir, m, noTyped) {
 
 function startTest(test, diff) {
   const avoid = new Set(); let qs = [];
-  if (test >= 4) qs = RX.buildTest(test === 5, diff, N_Q).map(q => Object.assign(q, { test: 'r', time: TIME.r[q.diff] }));
+  if (test >= 9) qs = RX.buildFocus(test === 9 ? 'vyr' : 'mk', diff, N_Q).map(q => Object.assign(q, { test: 'r', time: TIME.r[q.diff] }));
+  else if (test >= 4) qs = RX.buildTest(test === 5, diff, N_Q).map(q => Object.assign(q, { test: 'r', time: TIME.r[q.diff] }));
   else for (let i = 0; i < N_Q; i++) { const q = buildQuestion(test, diff, avoid); if (q) qs.push(q); }
   S = { mode: 'normal', topic: test >= 4 ? 'rea' : 'naz', test, diff, qs, i: 0, t0: Date.now(), ans: 0, score: 0, streak: 0, best: 0, correct: 0, half: 0, mistakes: [] };
   show('quiz');
@@ -2579,7 +2708,7 @@ function renderHist() {
   const best = {};
   for (const r of h) { const k = r.test + '|' + r.diff; if (!best[k] || r.score > best[k].score) best[k] = r; }
   let html = wasted + '<h3 style="margin:8px 0 0">Najlepšie skóre</h3><div class="best">';
-  for (const t of [1, 2, 3, 4, 5, 6]) for (const d of Object.keys(DIFF)) {
+  for (const t of [1, 2, 3, 4, 5, 9, 10, 6]) for (const d of Object.keys(DIFF)) {
     const b = best[t + '|' + d]; if (!b) continue;
     html += `<div><small>${TEST[t]} · ${DIFF[d].lbl}</small><b>${b.score} b</b> <small>${b.correct}/${b.total}</small></div>`;
   }
