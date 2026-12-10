@@ -240,6 +240,77 @@ footer .ver{display:block;margin-top:4px;font-size:.72rem}
 .streak-hero{justify-content:center;text-align:center}
 .streak-hero .sh-txt{align-items:center}
 
+/* ===== video lekcia ===== */
+.lhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;font-size:.95rem;color:var(--muted)}
+.lhead b{color:var(--text)}
+.lmenu{padding:7px 10px;font-size:.88rem}
+.lmenu-list{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
+.lmi{text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 12px;color:var(--text)}
+.lmi.on{border-color:var(--neon)}
+.lprog{height:6px;background:var(--panel2);border-radius:4px;overflow:hidden;margin-bottom:10px}
+.lprog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#b56bff,#ff4fa3);transition:width .4s}
+.lstage{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px 12px;height:min(56vh,470px);overflow-y:auto;display:flex;flex-direction:column;gap:9px;scroll-behavior:smooth}
+.lstage.enter{animation:lin .5s ease}
+@keyframes lin{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+.lstage [data-s]{opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s,box-shadow .3s}
+.lstage [data-s].in{opacity:1;transform:none}
+.lstage [data-s].now{box-shadow:0 0 0 2px rgba(255,79,163,.55),0 0 18px rgba(255,79,163,.28)}
+.lstage .leq[data-s].now,.lstage .mk.now,.lstage .ltitle.now{box-shadow:none}
+.ltitle{display:flex;align-items:center;gap:12px;padding:4px 2px 6px}
+.ltitle .li{font-size:2.2rem;animation:wob2 3s ease-in-out infinite}
+.ltitle b{display:block;font-size:1.35rem;color:var(--neon)}
+.ltitle small{color:var(--muted);font-style:italic}
+.lcard{background:var(--panel2);border-radius:12px;padding:10px 12px;line-height:1.45;font-size:1rem}
+.lcard small{display:block;color:var(--muted);font-size:.84rem;margin-top:2px}
+.lcard.term b{color:var(--c2)}
+.lcard.tip{border:2px dashed var(--neon)}
+.lcard.warn{border:2px solid var(--bad)}
+.lcard.big2{font-size:1.12rem;text-align:center}
+.lcard.step>b:first-child{color:#d7a6ff}
+.lcard .leq{margin-top:6px}
+.leq{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 8px;font-weight:800;font-size:1.08rem;text-align:center;padding:4px 0}
+.leq.big{font-size:1.4rem}
+.leq.small{font-size:.98rem}
+.leq .nm{display:block;width:100%;color:var(--muted);font-weight:600;font-size:.8rem}
+.leq .ok{color:#b6ff3b;font-size:.85rem}
+.leq .meh{color:var(--muted);font-size:.8rem;font-weight:600}
+.leq .dt{color:var(--c2);font-size:.9rem;min-width:7.5em;text-align:right}
+.larr{display:inline-flex;flex-direction:column;align-items:center;line-height:1;color:var(--neon);font-size:1.3em}
+.larr small{font-size:.5em;color:var(--c2);font-weight:700;margin-bottom:2px;white-space:nowrap}
+.fm{white-space:nowrap}
+.fm i{font-style:normal}
+.e-C{color:#ff7bbd}.e-H{color:#fde9f4}.e-O{color:#7aa8ff}.e-Br{color:#ffb86b}.e-Cl{color:#b6ff3b}.e-Mn,.e-K{color:#d7a6ff}
+.plus{color:#ff3d6e}
+.dbl{display:inline-block;color:#ffe14f;transition:transform .3s}
+.dbl.hl{animation:dblp .7s ease-in-out infinite alternate;text-shadow:0 0 12px #ffe14f}
+@keyframes dblp{to{transform:scale(1.5)}}
+.lstates,.lpoly{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.lpoly{grid-template-columns:1fr 1fr}
+.lstates .lcard{text-align:center;font-size:1.3rem}
+.lstates .lcard b{display:block;font-size:1rem}
+.lpoly .lcard{text-align:center}
+.mk{display:grid;grid-template-columns:repeat(5,auto);justify-content:center;column-gap:8px;row-gap:6px;font-size:1.7rem;font-weight:900;align-items:center;justify-items:center;padding:6px 0 0}
+.mk .hc{font-size:.8rem;color:var(--c2);font-weight:800}
+.mk .mv{transition:transform 1s cubic-bezier(.3,1.4,.5,1),text-shadow .3s}
+.mk .mv.go{transform:translateY(-1.05em) scale(.8);text-shadow:0 0 14px #ffe14f}
+.mk .hc.gone{opacity:0 !important;transition:opacity .3s}
+.mk .mvd.gone{opacity:0 !important;transition:opacity .4s}
+.sw{display:inline-block;width:18px;height:18px;border-radius:50%;vertical-align:middle;margin-right:4px}
+.sw1{animation:sw1 3s infinite}
+.sw2{animation:sw2 3s infinite}
+@keyframes sw1{0%,30%{background:#8e2bd6}70%,100%{background:#7a4a1c}}
+@keyframes sw2{0%,30%{background:#d59a2a}70%,100%{background:rgba(255,255,255,.15)}}
+.ltest{align-self:center;margin-top:6px}
+.lsub{min-height:4.4em;margin:10px 0;background:#0009;border:1px solid var(--line);border-radius:14px;padding:10px 14px;text-align:center;font-size:1.06rem;line-height:1.45;font-weight:600}
+.lsub.off{min-height:0;padding:0;border:0;margin:6px 0}
+.lctl{display:flex;justify-content:center;align-items:center;gap:10px}
+.lb{width:52px;height:52px;border-radius:50%;background:var(--panel);border:2px solid var(--line);font-size:1.25rem;display:flex;align-items:center;justify-content:center}
+.lb.lplay{width:70px;height:70px;font-size:1.8rem;background:linear-gradient(135deg,#ff4fa3,#b56bff);border:0;color:#fff;box-shadow:0 6px 20px rgba(255,79,163,.4)}
+.lopt{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}
+.lopt .ghost{padding:8px 12px;font-size:.9rem}
+.lnote{text-align:center;color:var(--c2);font-size:.85rem;margin-top:10px}
+.lstage .mk [data-s].now,.lstage .lcard .leq.now{box-shadow:none}
+
 /* ===== ružovo-fialová téma: „nenávidím chémiu“ ===== */
 :root{
   --bg:#13071a; --panel:#211029; --panel2:#2c1536; --line:#43204f;
@@ -377,7 +448,7 @@ body{background-image:radial-gradient(1200px 600px at 10% -10%, rgba(255,79,163,
 .twrap.burn .timer>i{background:linear-gradient(90deg,#ff2a00,#ff8a00,#ffcf3a)}
 
 </style>
-<script>window.CHEMIA_VERSION='04. 12. 2026 13:31'</script>
+<script>window.CHEMIA_VERSION='10. 12. 2026 18:14'</script>
 </head>
 <body>
 <div class="doodles" aria-hidden="true">
@@ -484,6 +555,29 @@ body{background-image:radial-gradient(1200px 600px at 10% -10%, rgba(255,79,163,
   <div class="prompt" id="prompt"></div>
   <div id="answers"></div>
   <div id="feedback"></div>
+</section>
+
+<!-- VIDEO LEKCIA -->
+<section id="lesson" class="screen">
+  <button class="back" data-go="home">← späť</button>
+  <div class="lhead"><span id="lChap"></span><button class="ghost lmenu" id="lMenuBtn">📑 Kapitoly</button></div>
+  <div class="lmenu-list" id="lMenu" hidden></div>
+  <div class="lprog"><i id="lProg"></i></div>
+  <div class="lstage" id="lStage"></div>
+  <div class="lsub" id="lSub"></div>
+  <div class="lctl">
+    <button class="lb" id="lPrevC" aria-label="Predošlá kapitola">⏮</button>
+    <button class="lb" id="lPrev" aria-label="Späť o krok">⏪</button>
+    <button class="lb lplay" id="lPlay" aria-label="Prehrať">▶</button>
+    <button class="lb" id="lNext" aria-label="Ďalej o krok">⏩</button>
+    <button class="lb" id="lNextC" aria-label="Ďalšia kapitola">⏭</button>
+  </div>
+  <div class="lopt">
+    <button class="ghost" id="lRate">🐢 1×</button>
+    <button class="ghost" id="lSubs">💬 titulky: áno</button>
+    <button class="ghost" id="lMute">🔊 hlas</button>
+  </div>
+  <p class="lnote" id="lNote"></p>
 </section>
 
 <!-- VÝSLEDOK -->
@@ -2115,6 +2209,264 @@ root.ChemReact = api;
 if (typeof module !== 'undefined') module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);
 
+/* ===== chémia – video lekcia: Reakcie alkénov ===== */
+(function (root) {
+'use strict';
+// farebný vzorec
+function F(s) {
+  return '<span class="fm">' + s.replace(/(Br|Cl|Mn|O|H|C|K)(?![a-záäčďéíĺľňóôŕšťúýž])/g, (m) => `<i class="e-${m}">${m}</i>`) + '</span>';
+}
+const A = (cond) => `<span class="larr">${cond ? `<small>${cond}</small>` : ''}⟶</span>`;
+const eq = (s, html, cls) => `<div class="leq ${cls || ''}" data-s="${s}">${html}</div>`;
+const card = (s, html, cls) => `<div class="lcard ${cls || ''}" data-s="${s}">${html}</div>`;
+const term = (s, word, expl) => card(s, `<b>${word}</b> = ${expl}`, 'term');
+const title = (icon, t, sub) => `<div class="ltitle" data-s="0"><span class="li">${icon}</span><div><b>${t}</b>${sub ? `<small>${sub}</small>` : ''}</div></div>`;
+
+const LESSON = [
+{ t: 'Prečo alkény reagujú', icon: '⚡',
+  stage: title('⚡', 'Prečo alkény reagujú', 'dvojitá väzba je problém') +
+    eq(1, F('CH₂') + ' <span class="dbl" data-h="2,3,4">=</span> ' + F('CH₂') + '<small class="nm">etén</small>', 'big') +
+    card(2, 'dvojitá väzba = <b>σ</b> (pevná) + <b>π</b> (slabá)') +
+    term(3, 'π väzba', 'slabšia, ľahko sa roztrhne') +
+    term(4, 'reakčné centrum', 'miesto, kde sa reakcia deje – dvojitá väzba') +
+    card(5, 'reaktivita: <b>alkény &gt; alkány</b>', 'big2') +
+    term(6, 'nukleofilný charakter', 'alkén má elektróny na rozdávanie'),
+  steps: [
+    ['Vitaj na lekcii o reakciách alkénov. Áno, viem, aj tak by si radšej robila čokoľvek iné. Ale poďme na to, rýchlo a bezbolestne.'],
+    ['Alkény sú nenasýtené uhľovodíky. Majú aspoň jednu dvojitú väzbu medzi uhlíkmi. Tu je najjednoduchší z nich, etén.'],
+    ['Dvojitá väzba sa skladá z dvoch častí: z pevnej väzby sigma a zo slabšej väzby pí.'],
+    ['Práve väzba pí je slabá a ľahko sa roztrhne. Preto sú alkény oveľa reaktívnejšie ako alkány.'],
+    ['Dvojitej väzbe hovoríme reakčné centrum. Je to miesto v molekule, kde sa celá reakcia odohráva.'],
+    ['Zapamätaj si: alkény sú reaktívnejšie ako alkány. Alkány sú lenivé, alkény vždy niečo chcú.'],
+    ['Alkény majú nukleofilný charakter. Majú elektróny na rozdávanie, a preto lákajú častice, ktoré elektróny chcú.']
+  ] },
+{ t: 'Výskyt a výroba alkénov', icon: '🏭',
+  stage: title('🏭', 'Výskyt a výroba', 'odkiaľ sa to svinstvo berie') +
+    card(0, '📍 výskyt: <b>v zemnom plyne</b>') +
+    card(1, '<b>1. Katalytická dehydrogenácia alkánov</b>' + eq(2, F('CH₃–CH₃') + A('kat., 800 °C') + F('CH₂=CH₂') + ' + ' + F('H₂')), 'step') +
+    term(3, 'de-hydro-genácia', 'odobratie vodíka · <b>katalyzátor</b> = urýchli reakciu, sám sa nespotrebuje') +
+    card(4, '<b>2. Hydrogenácia alkínov</b>' + eq(5, F('CH₃–C≡C–CH₃') + ' + ' + F('H₂') + A('Pd, CaCO₃') + F('CH₃–CH=CH–CH₃')), 'step') +
+    card(6, '<b>3. Dehydratácia alkoholov</b>' + eq(7, F('CH₃–CH₂–OH') + A('H₂SO₄, 200 °C') + F('CH₂=CH₂') + ' + ' + F('H₂O')), 'step') +
+    card(8, '🧠 trik: odštiepi sa <b>H₂</b> → dehydrogenácia · odštiepi sa <b>H₂O</b> → dehydratácia', 'tip'),
+  steps: [
+    ['Kde sa alkény berú? V prírode sú napríklad v zemnom plyne. A vyrábajú sa, podľa zošita, tromi spôsobmi.'],
+    ['Prvý spôsob je katalytická dehydrogenácia alkánov.'],
+    ['Z etánu pri 800 °C a s katalyzátorom vznikne etén a odštiepi sa vodík.', 'Z etánu pri teplote osemsto stupňov Celzia a s katalyzátorom vznikne etén a odštiepi sa vodík.'],
+    ['Rozober si to slovo: de znamená odobrať, hydro je vodík. Dehydrogenácia je odobratie vodíka. Katalyzátor reakciu urýchli, ale sám sa nespotrebuje.'],
+    ['Druhý spôsob je hydrogenácia alkínov. Tu naopak vodík pridávame.'],
+    ['But-2-ín plus vodík dá but-2-én. Katalyzátor Pd na CaCO₃ zastaví reakciu presne na alkéne, aby sme neskončili až pri alkáne.', 'But dva ín plus vodík dá but dva én. Katalyzátor paládium na uhličitane vápenatom zastaví reakciu presne na alkéne, aby sme neskončili až pri alkáne.'],
+    ['Tretí spôsob je dehydratácia alkoholov.'],
+    ['Z etanolu sa pomocou kyseliny sírovej pri 200 °C odštiepi voda a vznikne etén. Hydor po grécky znamená voda.', 'Z etanolu sa pomocou kyseliny sírovej pri dvesto stupňoch odštiepi voda a vznikne etén. Hydor po grécky znamená voda.'],
+    ['Trik na test: pozri sa, čo sa odštiepilo. Ak vodík, je to dehydrogenácia. Ak voda, je to dehydratácia.']
+  ] },
+{ t: 'Fyzikálne vlastnosti', icon: '🌡️',
+  stage: title('🌡️', 'Fyzikálne vlastnosti', 'čisté memorovanie, ale krátke') +
+    card(1, '🔥 <b>teplota topenia a varu</b>: rastie s počtom C ↑ · alkény <b class="lo">NIŽŠIE</b> ako alkány') +
+    card(2, '⚖️ <b>hustota</b>: rastie s počtom C ↑ · alkény <b class="hi">VYŠŠIE</b> ako alkány', 'warn') +
+    card(3, '💧 <b>rozpustnosť</b>: v nepolárnych organických rozpúšťadlách ✓ · vo vode ✗') +
+    `<div class="lstates">${card(4, '💨<b>C₂–C₄</b><small>plyny</small>')}${card(5, '🫗<b>C₅–C₁₇</b><small>kvapaliny</small>')}${card(6, '🧱<b>viac</b><small>tuhé</small>')}</div>`,
+  steps: [
+    ['Teraz fyzikálne vlastnosti. Toto je čisté memorovanie, ale nie je toho veľa.'],
+    ['Teplota topenia a varu rastie s počtom atómov uhlíka. V porovnaní s alkánmi sú však teploty alkénov nižšie.'],
+    ['Hustota tiež rastie s počtom uhlíkov, ale pozor: tu sú alkény naopak vyššie ako alkány. Na tomto ľudia v teste radi padajú.'],
+    ['Alkény sú nepolárne, takže sa rozpúšťajú v nepolárnych organických rozpúšťadlách. Vo vode sa nerozpúšťajú.'],
+    ['Skupenstvo: alkény s dvoma až štyrmi uhlíkmi sú plyny.'],
+    ['Od piatich do sedemnástich uhlíkov sú kvapaliny.'],
+    ['A ešte väčšie molekuly sú tuhé látky.']
+  ] },
+{ t: 'Slovník: ako sa trhajú väzby', icon: '📖',
+  stage: title('📖', 'Malý slovník', 'aby to nebola čínština') +
+    term(0, 'adícia', 'pridanie – na dvojitú väzbu sa niečo pripojí') +
+    term(1, 'elektrofil', '„milovník elektrónov“ – elektróny chce (napr. H⁺)') +
+    term(2, 'nukleofil', '„milovník jadra“ – elektróny má navyše (napr. Br⁻)') +
+    card(3, '<b>heterolyticky</b>: A:B → A⁺ + B⁻ <small>(oba elektróny si vezme jeden)</small>') +
+    card(4, '<b>homolyticky</b>: A:B → A• + B• <small>(každý si vezme jeden)</small>') +
+    term(5, 'radikál', 'častica s nepárovým elektrónom • (veľmi reaktívna)') +
+    card(6, 'typické reakcie alkénov: <b>elektrofilné</b> a <b>radikálové adície</b>', 'big2'),
+  steps: [
+    ['Skôr ako pôjdeme na reakcie, malý slovník. Adícia znamená pridanie. Na dvojitú väzbu sa niečo pripojí a dvojitá väzba sa zmení na jednoduchú.'],
+    ['Elektrofil je doslova milovník elektrónov. Je to častica, ktorej elektróny chýbajú, napríklad H⁺.', 'Elektrofil je doslova milovník elektrónov. Je to častica, ktorej elektróny chýbajú, napríklad katión vodíka.'],
+    ['Nukleofil je milovník jadra, teda kladného náboja. Má elektróny navyše, napríklad Br⁻.', 'Nukleofil je milovník jadra, teda kladného náboja. Má elektróny navyše, napríklad bromidový anión.'],
+    ['Väzba sa môže roztrhnúť dvoma spôsobmi. Heterolyticky: oba elektróny si zoberie jeden atóm a vzniknú ióny, plus a mínus.'],
+    ['Homolyticky: každý atóm si zoberie po jednom elektróne.'],
+    ['Tak vzniknú radikály. Radikál je častica s nepárovým elektrónom a je strašne reaktívna.'],
+    ['U alkénov prevažuje heterolytické štiepenie. Typické reakcie alkénov sú elektrofilné a radikálové adície.']
+  ] },
+{ t: 'Elektrofilná adícia (AE)', icon: '🧲',
+  stage: title('🧲', 'Elektrofilná adícia · A<sub>E</sub>', 'na dvojitú väzbu zaútočí elektrofil') +
+    card(1, 'rýchlosť: ' + F('CH₂=CH₂') + ' &lt; ' + F('CH₂=CH–R') + ' &lt; ' + F('R–CH=CH–R') + '<small>+I efekt alkylov → rýchlejšie</small>') +
+    card(2, 'sila činidla: <b>HF &lt; HCl &lt; HBr &lt; HI</b>') +
+    card(3, '<b>1. krok (pomaly)</b>: elektrofil na π elektróny → π komplex → <b>karbkatión ⊕</b>' + eq(4, F('CH₂=CH₂') + ' + ' + F('H') + '⁺' + A('') + F('CH₃–CH₂') + '<sup class="plus">⊕</sup>'), 'step') +
+    card(5, '<b>2. krok (rýchlo)</b>: nukleofil sa naviaže na karbkatión' + eq(5, F('CH₃–CH₂') + '<sup class="plus">⊕</sup> + ' + F('Br') + '⁻' + A('') + F('CH₃–CH₂–Br')), 'step') +
+    term(4, 'karbkatión', 'uhlík s kladným nábojom ⊕') +
+    card(6, '➡️ dvojstupňový mechanizmus', 'big2'),
+  steps: [
+    ['Prvá veľká reakcia: elektrofilná adícia, skratka A E. Na dvojitú väzbu zaútočí elektrofil.'],
+    ['Rýchlosť zvyšujú alkylové skupiny na dvojitej väzbe, takzvaný plus I efekt. Etén reaguje najpomalšie, alkén s dvoma alkylmi najrýchlejšie.'],
+    ['Rýchlosť závisí aj od činidla. Čím silnejšie, tým rýchlejšie: HF je najpomalší, HI najrýchlejší.', 'Rýchlosť závisí aj od činidla. Čím silnejšie, tým rýchlejšie: fluorovodík je najpomalší, jodovodík najrýchlejší.'],
+    ['Mechanizmus má dva kroky. V prvom sa elektrofil, napríklad H⁺, naviaže na elektróny π. Vznikne π komplex.', 'Mechanizmus má dva kroky. V prvom sa elektrofil, napríklad H plus, naviaže na elektróny pí. Vznikne pí komplex.'],
+    ['Dvojitá väzba zanikne a na druhom uhlíku vznikne karbkatión, uhlík s kladným nábojom. Tento krok je pomalý.'],
+    ['V druhom kroku sa na kladný karbkatión rýchlo naviaže nukleofil, napríklad bromid. A máme produkt, brómetán.'],
+    ['Zhrnutie: elektrofilná adícia je dvojstupňová. Najprv elektrofil a karbkatión, potom nukleofil.']
+  ] },
+{ t: 'Markovnikovo pravidlo', icon: '👑',
+  stage: title('👑', 'Markovnikovo pravidlo', 'najdôležitejšia vec kapitoly') +
+    `<div class="mk" data-s="1">
+      <span class="c1">${F('CH₂')}</span><span>=</span><span class="c3">${F('CH')}</span><span>–</span><span>${F('CH₃')}</span>
+      <small class="c1 hc" data-s="1" data-a="3:gone">2 H</small><span></span><small class="c3 hc" data-s="1" data-a="4:gone">1 H</small><span></span><span></span>
+      <span class="c1 mv mvH" data-s="2" data-a="3:go">${F('H')}</span><span class="mvd" data-s="2" data-a="3:gone">–</span><span class="c3 mv mvBr" data-s="2" data-a="4:go">${F('Br')}</span><span></span><span></span>
+    </div>` +
+    eq(5, F('CH₃–CHBr–CH₃') + ' <b class="ok">2-brómpropán · hlavný ✓</b>') +
+    eq(6, F('CH₃–CH₂–CH₂–Br') + ' <span class="meh">1-brómpropán · vedľajší</span>', 'small') +
+    card(7, '👑 <b>Kto má, tomu sa pridá.</b><small>H ide na uhlík dvojitej väzby s VIAC vodíkmi</small>', 'tip') +
+    card(8, 'prečo? <b>sekundárny karbkatión</b> je stabilnejší ako primárny'),
+  steps: [
+    ['A teraz najdôležitejšie pravidlo celej kapitoly: Markovnikovo pravidlo. Platí, keď je alkén nesymetrický.'],
+    ['Pozri na propén. Prvý uhlík dvojitej väzby má dva vodíky, druhý má len jeden.'],
+    ['Pridávame HBr.', 'Pridávame bromovodík, H B r.'],
+    ['Markovnikov hovorí: vodík sa naviaže na ten uhlík dvojitej väzby, ktorý má viac vodíkov. Teda sem, na CH₂.', 'Markovnikov hovorí: vodík sa naviaže na ten uhlík dvojitej väzby, ktorý má viac vodíkov. Teda sem, na C H dva.'],
+    ['Bróm ide na druhý uhlík, ten s menej vodíkmi.'],
+    ['Hlavným produktom je 2-brómpropán.', 'Hlavným produktom je dva brómpropán.'],
+    ['1-brómpropán vzniká len ako vedľajší produkt, v malom množstve.', 'Jeden brómpropán vzniká len ako vedľajší produkt, v malom množstve.'],
+    ['Zapamätaj si to takto: kto má, tomu sa pridá. Uhlík s viac vodíkmi dostane ďalší vodík. Ako v živote.', null, 'Kto má, tomu sa pridá. Okrem vreckového.'],
+    ['A prečo? Lebo tak vznikne sekundárny karbkatión, ktorý je stabilnejší a vzniká rýchlejšie ako primárny.']
+  ] },
+{ t: 'Radikálová adícia a Kharasch', icon: '☠️',
+  stage: title('☠️', 'Radikálová adícia · A<sub>R</sub>', 'peroxid otočí všetko naopak') +
+    card(0, 'podmienky: <b>organický peroxid R–O–O–R</b> + vyššia teplota · väzby sa štiepia <b>homolyticky</b>') +
+    card(2, '<b>1. iniciácia</b>: RO–OR → 2 RO•') +
+    card(3, '<b>2. propagácia</b>: RO• + HBr → ROH + Br•<br>' + F('CH₃–CH=CH₂') + ' + Br• → ' + F('CH₃–ĊH–CH₂Br') + '<br>… + HBr → ' + F('CH₃–CH₂–CH₂Br') + ' + Br• 🔁') +
+    card(4, '<b>3. terminácia</b>: Br• + •Br → Br₂ <small>(radikály sa spoja, koniec)</small>') +
+    eq(5, F('CH₃–CH=CH₂') + ' + ' + F('HBr') + A('R–O–O–R') + F('CH₃–CH₂–CH₂–Br'), 'big') +
+    card(6, '☠️ <b>Kharasch (anti-Markovnikov)</b>: Br (ťažšia častica) ide na uhlík s <b>VIAC</b> vodíkmi', 'tip') +
+    card(7, '🧠 nad šípkou peroxid? → <b>Kharasch</b> · nie? → <b>Markovnikov</b>', 'warn'),
+  steps: [
+    ['Druhý typ je radikálová adícia, skratka A R. Prebieha, keď je prítomný organický peroxid a zvýšená teplota.'],
+    ['Väzby sa tu štiepia homolyticky, takže vznikajú radikály.'],
+    ['Mechanizmus má tri fázy. Iniciácia: peroxid sa teplom rozpadne na dva radikály.'],
+    ['Propagácia: radikál si vezme vodík z HBr a vznikne radikál brómu. Ten sa naviaže na alkén a nový radikál si zase vezme vodík z ďalšieho HBr. Reťaz ide dookola.', 'Propagácia: radikál si vezme vodík z bromovodíka a vznikne radikál brómu. Ten sa naviaže na alkén a nový radikál si zase vezme vodík z ďalšieho bromovodíka. Reťaz ide dookola.'],
+    ['Terminácia: dva radikály sa stretnú, spoja sa a reťaz skončí.'],
+    ['A teraz pozor. Propén s HBr a peroxidom dá 1-brómpropán. Teda presne naopak ako pri Markovnikovi!', 'A teraz pozor. Propén s bromovodíkom a peroxidom dá jeden brómpropán. Teda presne naopak ako pri Markovnikovi!', 'Peroxid = všetko naopak. Ako puberta.'],
+    ['To je Kharaschovo pravidlo, nazývané aj antimarkovnikovo. Ťažšia častica, bróm, sa viaže na uhlík s viac vodíkmi.'],
+    ['Trik na test: vidíš nad šípkou peroxid R–O–O–R? Je to Kharasch. Nevidíš? Je to Markovnikov.', 'Trik na test: vidíš nad šípkou peroxid? Je to Kharasch. Nevidíš? Je to Markovnikov.']
+  ] },
+{ t: 'Hydrogenácia a stužovanie tukov', icon: '🧈',
+  stage: title('🧈', 'Hydrogenácia', 'alkén + vodík = alkán') +
+    eq(1, F('CH₂=CH₂') + ' + ' + F('H₂') + A('Pt / Pd / Ni') + F('CH₃–CH₃') + '<small class="nm">etán</small>', 'big') +
+    eq(2, F('CH₃–CH=CH₂') + ' + ' + F('H₂') + A('Ni') + F('CH₃–CH₂–CH₃') + '<small class="nm">propán</small>') +
+    card(3, '🧈 <b>stužovanie tukov (Hera)</b>: olej + H₂ (Ni, tlak) → tuhý tuk, margarín') +
+    card(4, 'nenasýtené mastné kyseliny → <b>nasýtené</b>') +
+    card(5, 'stužené tuky: odolnejšie proti žltnutiu, menej zapáchajú'),
+  steps: [
+    ['Hydrogenácia alkénov je pridanie vodíka. Z alkénu tak vznikne alkán.'],
+    ['Etén plus vodík dá etán. Potrebujeme katalyzátor, platinu, paládium alebo nikel, a vysokú teplotu.'],
+    ['Propén plus vodík dá propán.'],
+    ['Kde sa to používa? Pri stužovaní tukov. Z tekutého oleja sa vodíkom, pod tlakom a s niklom, vyrobí tuhý tuk, napríklad margarín Hera.'],
+    ['Nenasýtené mastné kyseliny sa pritom zmenia na nasýtené.'],
+    ['Stužené tuky sú odolnejšie proti žltnutiu a menej zapáchajú.']
+  ] },
+{ t: 'Polymerizácia', icon: '🔗',
+  stage: title('🔗', 'Polymerizácia', 'molekuly sa chytia za ruky') +
+    card(0, '<b>monomér</b> (s násobnou väzbou) → <b>polymér</b> (obrovská makromolekula)') +
+    eq(1, 'n ' + F('CH₂=CH₂') + A('') + '[–' + F('CH₂–CH₂') + '–]<sub>n</sub>', 'big') +
+    card(2, 'n &gt; 1000') +
+    card(3, 'zaniká násobná väzba · <b>bez vedľajšieho produktu</b> · radikálovo alebo iónovo') +
+    `<div class="lpoly">${card(4, 'etén → <b>PE</b>')}${card(5, 'propylén → <b>PP</b>')}${card(6, 'styrén → <b>PS</b>')}${card(7, 'vinylchlorid → <b>PVC</b>')}</div>`,
+  steps: [
+    ['Polymerizácia je spájanie malých molekúl s násobnou väzbou, monomérov, do obrovských molekúl, polymérov.'],
+    ['Z eténu takto vznikne polyetylén. Dvojitá väzba sa otvorí a molekuly sa chytia za ruky do dlhej reťaze.'],
+    ['Takých jednotiek je v reťazi viac ako tisíc.'],
+    ['Pri polymerizácii zaniká násobná väzba, nevzniká žiadny vedľajší produkt a prebieha radikálovo alebo iónovo.'],
+    ['Z eténu je polyetylén, PE.', 'Z eténu je polyetylén, P E.'],
+    ['Z propylénu polypropylén, PP.', 'Z propylénu polypropylén, P P.'],
+    ['Zo styrénu polystyrén, PS.', 'Zo styrénu polystyrén, P S.'],
+    ['A z vinylchloridu polyvinylchlorid, PVC. Ten poznáš z trubiek a okien.', 'A z vinylchloridu polyvinylchlorid, P V C. Ten poznáš z trubiek a okien.']
+  ] },
+{ t: 'Hydratácia – výroba alkoholov', icon: '🍷',
+  stage: title('🍷', 'Hydratácia', 'alkén + voda = alkohol') +
+    eq(1, F('CH₂=CH₂') + ' + ' + F('H₂O') + A('H₂SO₄') + F('CH₃–CH₂–OH') + '<small class="nm">etanol</small>', 'big') +
+    card(2, '<b>1.</b> ' + F('CH₂=CH₂') + ' + H⁺ → ' + F('CH₃–CH₂') + '<sup class="plus">⊕</sup>') +
+    card(3, '<b>2.</b> ' + F('CH₃–CH₂') + '<sup class="plus">⊕</sup> + ' + F('H₂O') + ' → ' + F('CH₃–CH₂–OH₂') + '<sup class="plus">⊕</sup>') +
+    card(4, '<b>3.</b> − H⁺ → ' + F('CH₃–CH₂–OH') + ' <small>(H⁺ sa vráti = katalyzátor)</small>') +
+    card(5, '👑 pri nesymetrických alkénoch podľa <b>Markovnikova</b>: OH ide na uhlík s MENEJ vodíkmi', 'tip'),
+  steps: [
+    ['Hydratácia je pridanie vody. Takto sa vyrábajú alkoholy.'],
+    ['Etén plus voda dá za katalýzy kyseliny sírovej etanol.'],
+    ['Mechanizmus: najprv sa na alkén naviaže H⁺ z kyseliny a vznikne karbkatión.', 'Mechanizmus: najprv sa na alkén naviaže H plus z kyseliny a vznikne karbkatión.'],
+    ['Potom sa na karbkatión naviaže molekula vody.'],
+    ['Nakoniec sa odštiepi H⁺ a máme etanol. Kyselina sa vrátila, takže je to katalyzátor.', 'Nakoniec sa odštiepi H plus a máme etanol. Kyselina sa vrátila, takže je to katalyzátor.'],
+    ['Pri nesymetrických alkénoch to ide zase podľa Markovnikova. OH ide na uhlík s menej vodíkmi.', 'Pri nesymetrických alkénoch to ide zase podľa Markovnikova. Skupina O H ide na uhlík s menej vodíkmi.']
+  ] },
+{ t: 'Dôkazové reakcie', icon: '🧪',
+  stage: title('🧪', 'Dôkaz dvojitej väzby', 'ako ju chytiť pri čine') +
+    card(1, '<span class="sw sw1"></span> <b>KMnO₄ zriedený, zásadité prostredie</b>: fialová → hnedá', 'step') +
+    eq(2, F('CH₃–CH=CH₂') + A('KMnO₄ / OH⁻') + F('CH₃–CH(OH)–CH₂–OH') + ' + MnO₂ + KOH', 'small') +
+    card(3, '<b>KMnO₄ koncentrovaný, kyslé prostredie, teplo</b>: väzba C=C sa <b>rozštiepi</b>', 'step') +
+    eq(4, F('R₁–CH=CH–R₂') + ' + 4 [O]' + A('') + F('R₁–COOH') + ' + ' + F('R₂–COOH'), 'small') +
+    card(5, 'uhlík s H → <b>kyselina</b> · uhlík bez H → <b>ketón</b>') +
+    card(6, '<span class="sw sw2"></span> <b>brómová voda</b>: žltohnedá → <b>odfarbí sa</b>', 'step') +
+    eq(7, F('CH₂=CH₂') + ' + ' + F('Br₂') + A('') + F('CH₂Br–CH₂Br'), 'small'),
+  steps: [
+    ['Ako zistíme, či má látka dvojitú väzbu? Dôkazovými reakciami.'],
+    ['Prvý dôkaz: zriedený KMnO₄ v zásaditom prostredí. Fialový roztok zhnedne.', 'Prvý dôkaz: zriedený manganistan draselný v zásaditom prostredí. Fialový roztok zhnedne.'],
+    ['Na oba uhlíky dvojitej väzby sa naviaže skupina OH a vznikne diol. Hnedá zrazenina je MnO₂.', 'Na oba uhlíky dvojitej väzby sa naviaže skupina O H a vznikne diol. Hnedá zrazenina je oxid manganičitý.'],
+    ['Ak je KMnO₄ koncentrovaný, v kyslom prostredí a za tepla, je to drsnejšie: dvojitá väzba sa úplne rozštiepi.', 'Ak je manganistan koncentrovaný, v kyslom prostredí a za tepla, je to drsnejšie: dvojitá väzba sa úplne rozštiepi.'],
+    ['Z oboch koncov vzniknú karboxylové kyseliny.'],
+    ['Ak uhlík dvojitej väzby nemal žiadny vodík, namiesto kyseliny z neho vznikne ketón.'],
+    ['Druhý dôkaz: brómová voda. Je žltohnedá a keď ju nalejeme k alkénu, odfarbí sa.'],
+    ['Bróm sa totiž naviaže na dvojitú väzbu. Z eténu vznikne 1,2-dibrómetán.', 'Bróm sa totiž naviaže na dvojitú väzbu. Z eténu vznikne jedna dva dibrómetán.']
+  ] },
+{ t: 'Využitie', icon: '🍌',
+  stage: title('🍌', 'Na čo to celé je', 'etén, polyetylén, propylén') +
+    card(1, '<b>etén (etylén)</b>: bezfarebný horľavý plyn, sladkastá vôňa · so vzduchom <b>výbušná zmes</b> · narkotické účinky') +
+    card(2, '🌱 <b>rastlinný hormón</b>: dozrievanie plodov, opadávanie listov a plodov') +
+    card(3, 'etén → polyetylén, etanol, pesticídy, yperit · dozrievanie banánov 🍌') +
+    card(4, '<b>polyetylén</b>: teplom mäkne · odolný (voda, chemikálie, údery) · elektroizolačný → fólie, tašky, nádoby, hadice, obaly') +
+    card(5, '<b>propylén</b> → polypropylén, acetón'),
+  steps: [
+    ['Na čo sú alkény dobré? Hlavne etén, čiže etylén.'],
+    ['Etén je bezfarebný horľavý plyn so sladkastou vôňou. So vzduchom tvorí výbušnú zmes a má narkotické účinky.'],
+    ['V prírode je to rastlinný hormón. Urýchľuje dozrievanie plodov a spôsobuje opadávanie listov. Preto banán vedľa avokáda urýchli jeho dozretie.'],
+    ['Vyrába sa z neho polyetylén, etanol, pesticídy aj bojová látka yperit. A používa sa na dozrievanie banánov.'],
+    ['Polyetylén pri zohriatí mäkne, je odolný voči vode, chemikáliám aj úderom a elektricky izoluje. Robia sa z neho fólie, tašky, nádoby, hadice a obaly.'],
+    ['Propylén sa používa na výrobu polypropylénu a acetónu.']
+  ] },
+{ t: 'Alkadiény', icon: '✌️',
+  stage: title('✌️', 'Alkadiény', 'dve dvojité väzby, dvojité utrpenie') +
+    card(0, 'C<sub>n</sub>H<sub>2n−2</sub> = alkény s <b>dvoma</b> dvojitými väzbami') +
+    card(1, '<b>butadién</b>: škodlivý, smog (spaľovacie motory) → butadién-styrénový kaučuk') +
+    card(2, '<b>izoprén</b> (2-metylbuta-1,3-dién): bezfarebná prchavá kvapalina · terpény, latex → rukavice, tesnenia') +
+    eq(3, '<b class="dt">kumulované</b> ' + F('CH₂=C=CH₂') + ' <small class="nm">propa-1,2-dién</small>', 'small') +
+    eq(4, '<b class="dt">konjugované</b> ' + F('CH₂=CH–CH=CH₂') + ' <small class="nm">buta-1,3-dién</small>', 'small') +
+    eq(5, '<b class="dt">izolované</b> ' + F('CH₂=CH–CH₂–CH=CH₂') + ' <small class="nm">penta-1,4-dién</small>', 'small') +
+    card(6, '🧠 rozdiel čísel väzieb: <b>1</b> = kumulované · <b>2</b> = konjugované · <b>3+</b> = izolované', 'tip'),
+  steps: [
+    ['Posledná téma: alkadiény. Sú to alkény s dvoma dvojitými väzbami a ich vzorec je CₙH₂ₙ₋₂.', 'Posledná téma: alkadiény. Sú to alkény s dvoma dvojitými väzbami a ich vzorec je C n H dva n mínus dva.'],
+    ['Butadién je zdraviu škodlivý a prispieva k smogu, uniká zo spaľovacích motorov. Vyrába sa z neho butadién-styrénový kaučuk.'],
+    ['Izoprén, čiže 2-metylbuta-1,3-dién, je bezfarebná prchavá kvapalina. Je súčasťou terpénov a latexu, robia sa z neho rukavice a tesnenia.', 'Izoprén, čiže dva metyl buta jedna tri dién, je bezfarebná prchavá kvapalina. Je súčasťou terpénov a latexu, robia sa z neho rukavice a tesnenia.'],
+    ['Diény delíme podľa polohy dvojitých väzieb. Kumulované sú hneď vedľa seba, na jednom uhlíku. Napríklad propa-1,2-dién.', 'Diény delíme podľa polohy dvojitých väzieb. Kumulované sú hneď vedľa seba, na jednom uhlíku. Napríklad propa jedna dva dién.'],
+    ['Konjugované sú oddelené presne jednou jednoduchou väzbou. Napríklad buta-1,3-dién.', 'Konjugované sú oddelené presne jednou jednoduchou väzbou. Napríklad buta jedna tri dién.'],
+    ['Izolované sú oddelené aspoň dvoma jednoduchými väzbami. Napríklad penta-1,4-dién.', 'Izolované sú oddelené aspoň dvoma jednoduchými väzbami. Napríklad penta jedna štyri dién.'],
+    ['Trik: odčítaj čísla dvojitých väzieb. Rozdiel jedna je kumulovaný, dva konjugovaný, tri a viac izolovaný.']
+  ] },
+{ t: 'Zhrnutie', icon: '🏁',
+  stage: title('🏁', 'Prežila si to', 'rýchle zhrnutie') +
+    card(1, '👑 bez peroxidu → <b>Markovnikov</b> (kto má, tomu sa pridá) · ☠️ s peroxidom → <b>Kharasch</b> (naopak)', 'tip') +
+    card(2, '🏭 výroba: dehydrogenácia alkánov · hydrogenácia alkínov · dehydratácia alkoholov') +
+    card(2, '🧪 dôkaz: KMnO₄ (fialová → hnedá) · brómová voda (odfarbí sa)') +
+    `<button class="primary ltest" data-s="3" data-go-test="1">Otestuj sa →</button>`,
+  steps: [
+    ['Hotovo, prežila si to. Rýchle zhrnutie.'],
+    ['Bez peroxidu Markovnikov: kto má, tomu sa pridá. S peroxidom Kharasch: naopak.'],
+    ['Výroba: dehydrogenácia alkánov, hydrogenácia alkínov, dehydratácia alkoholov. Dôkaz: KMnO₄ a brómová voda.', 'Výroba: dehydrogenácia alkánov, hydrogenácia alkínov, dehydratácia alkoholov. Dôkaz: manganistan a brómová voda.'],
+    ['A teraz si to choď otestovať. Ocino už čaká s hláškami.', null, 'Tak čo, pochopila si? Ja nie. Choď na test.']
+  ] }
+];
+
+root.ChemLesson = LESSON;
+if (typeof module !== 'undefined') module.exports = LESSON;
+})(typeof window !== 'undefined' ? window : globalThis);
+
 </script>
 <script>
 /* ===== chémia – aplikácia ===== */
@@ -2147,6 +2499,7 @@ const TOPICS = {
     [2, '🔬', 'Názov → vzorec', 'Máš meno, nájdi ten správny vzorec zo štyroch.'],
     [3, '🤬', 'Dopipiny, oboje!', 'Raz vzorec, raz názov. Chémia útočí zo všetkých strán a ty sa bráň, ako vieš.']] },
   rea: { lbl: 'Reakcie', e: '💥', t: 'Čo s čím a prečo a začo dopiče!', tests: [
+    [11, '📺', 'Video lekcia', '„Pozri, počúvaj, trp.“ Celé učivo s hlasom, animáciami a vysvetlenými slovami.'],
     [4, '📒', 'Len zo zošita', 'Iba to, čo máš v zošite. Ak si sa na to nevyjebala.'],
     [5, '📒➕', 'Zošit + navyše', 'Lebo chceš byť goat.'],
     [9, '🏭', 'Výroba alkénov', '„Odkiaľ sa to svinstvo berie.“ Urči, o akú reakciu ide, a doplň produkty.'],
@@ -2218,6 +2571,7 @@ function show(id) {
   window.scrollTo(0, 0);
   if (id === 'home') { mascot(null); renderWasted(); renderModes(); renderStreak(); }
   if (S && !S.over && id !== 'quiz') { S.over = true; addTotal((Date.now() - S.t0) / 1000); }
+  if (id !== 'lesson' && window.__lessonStop) window.__lessonStop();
   ocinoHide();
 }
 document.addEventListener('click', e => {
@@ -2228,7 +2582,7 @@ function renderTopics() {
   $('#topics').innerHTML = Object.entries(TOPICS).map(([k, t]) => `<button class="topic${k === TOPIC ? ' on' : ''}" data-topic="${k}"><span class="te">${t.e}</span><span class="tl">${t.lbl}</span><span class="tt">„${t.t}“</span></button>`).join('');
   $('#topics').querySelectorAll('[data-topic]').forEach(b => b.addEventListener('click', () => { TOPIC = b.dataset.topic; try { localStorage.setItem('chemia_topic', TOPIC); } catch (e) {} renderTopics(); }));
   $('#tests').innerHTML = TOPICS[TOPIC].tests.map(([id, e, t, d]) => `<button class="big" data-test="${id}"><span class="badge">${e}</span><span class="bt">${t}</span><span class="bs">${d}</span></button>`).join('');
-  $('#tests').querySelectorAll('[data-test]').forEach(b => b.addEventListener('click', () => openDiff(+b.dataset.test)));
+  $('#tests').querySelectorAll('[data-test]').forEach(b => b.addEventListener('click', () => +b.dataset.test === 11 ? openLesson() : openDiff(+b.dataset.test)));
   renderModes();
 }
 function renderModes() {
@@ -2836,6 +3190,95 @@ $('#btnUpdate').addEventListener('click', async function () {
   const url = location.pathname + '?v=' + Date.now() + location.hash;
   setTimeout(() => location.replace(url), 300);
 });
+
+/* ---------- video lekcia ---------- */
+let openLesson;
+(function () {
+  const L = window.ChemLesson; if (!L) { openLesson = () => {}; return; }
+  const ss = window.speechSynthesis;
+  let li = 0, si = 0, playing = false, rate = 1, subs = true, mute = false, voice = null, timer = null, tok = 0, t0 = 0;
+  const stage = $('#lStage');
+  function pickVoice() {
+    if (!ss) return;
+    const vs = ss.getVoices();
+    voice = vs.find(v => /^sk/i.test(v.lang)) || vs.find(v => /^cs/i.test(v.lang)) || null;
+    $('#lNote').textContent = !ss ? 'Tento prehliadač nevie čítať nahlas – lekcia pôjde s titulkami.'
+      : voice ? (/^sk/i.test(voice.lang) ? '' : 'Slovenský hlas sa nenašiel, číta český. (iPhone: Nastavenia → Prístupnosť → Hovorený obsah → Hlasy → Slovenčina)')
+      : 'V zariadení nie je slovenský hlas – lekcia ide s titulkami. (iPhone: Nastavenia → Prístupnosť → Hovorený obsah → Hlasy → Slovenčina)';
+  }
+  if (ss) { pickVoice(); ss.onvoiceschanged = pickVoice; }
+  const total = L.reduce((a, c) => a + c.steps.length, 0);
+  function gidx() { let n = 0; for (let i = 0; i < li; i++) n += L[i].steps.length; return n + si; }
+  function renderChapter() {
+    const c = L[li];
+    stage.innerHTML = c.stage;
+    $('#lChap').innerHTML = `Kapitola ${li + 1}/${L.length} · <b>${c.t}</b>`;
+    stage.querySelectorAll('[data-go-test]').forEach(b => b.addEventListener('click', () => { stop(); openDiff(5); }));
+    stage.classList.remove('enter'); void stage.offsetWidth; stage.classList.add('enter');
+    apply();
+  }
+  function apply() {
+    stage.querySelectorAll('[data-s]').forEach(e => e.classList.toggle('in', +e.dataset.s <= si));
+    stage.querySelectorAll('[data-h]').forEach(e => e.classList.toggle('hl', e.dataset.h.split(',').map(Number).includes(si)));
+    stage.querySelectorAll('[data-a]').forEach(e => { const [n, c] = e.dataset.a.split(':'); e.classList.toggle(c, si >= +n); });
+    // zvýrazniť práve odkrytý prvok
+    stage.querySelectorAll('.now').forEach(e => e.classList.remove('now'));
+    const cur = [...stage.querySelectorAll('[data-s]')].filter(e => +e.dataset.s === si);
+    cur.forEach(e => e.classList.add('now'));
+    if (cur[0]) { const r = cur[0].getBoundingClientRect(), sr = stage.getBoundingClientRect(); if (r.bottom > sr.bottom || r.top < sr.top) stage.scrollTo({ top: cur[0].offsetTop - 20, behavior: 'smooth' }); }
+    const st = L[li].steps[si];
+    $('#lSub').textContent = subs ? st[0] : '';
+    $('#lSub').classList.toggle('off', !subs);
+    $('#lProg').style.width = (100 * (gidx() + 1) / total) + '%';
+    $('#lPlay').textContent = playing ? '⏸' : '▶';
+  }
+  function words(t) { return t.split(/\s+/).length; }
+  function speak() {
+    clearTimeout(timer); const my = ++tok;
+    if (ss) ss.cancel();
+    const st = L[li].steps[si];
+    if (st[2]) setTimeout(() => { if (my === tok && playing) ocino(Math.random() < 0.5 ? 'mock' : 'proud', st[2], 3800); }, 900);
+    const done = () => { if (my !== tok || !playing) return; setTimeout(() => { if (my === tok && playing) advance(); }, 450); };
+    if (ss && voice && !mute) {
+      const u = new SpeechSynthesisUtterance(st[1] || st[0]);
+      u.voice = voice; u.lang = voice.lang; u.rate = 0.95 * rate; u.pitch = 1;
+      u.onend = done; u.onerror = done;
+      ss.speak(u);
+      // poistka, keby onend neprišiel
+      timer = setTimeout(done, (words(st[1] || st[0]) * 520 + 2500) / rate);
+    } else timer = setTimeout(done, Math.max(2600, words(st[0]) * 400) / rate);
+  }
+  function advance() {
+    if (si < L[li].steps.length - 1) { si++; apply(); speak(); }
+    else if (li < L.length - 1) { li++; si = 0; renderChapter(); timer = setTimeout(() => { if (playing) speak(); }, 700); }
+    else { playing = false; apply(); if (t0) { addTotal((Date.now() - t0) / 1000); t0 = 0; } }
+  }
+  function play() { if (!t0) t0 = Date.now(); playing = true; apply(); speak(); }
+  function stop() { playing = false; tok++; clearTimeout(timer); if (ss) ss.cancel(); if (t0) { addTotal((Date.now() - t0) / 1000); t0 = 0; } apply(); }
+  window.__lessonStop = () => { if (playing || t0) stop(); };
+  function go(nli, nsi) { const was = playing; tok++; clearTimeout(timer); if (ss) ss.cancel(); const ch = nli !== li; li = nli; si = nsi; if (ch) renderChapter(); else apply(); if (was) speak(); }
+  $('#lPlay').addEventListener('click', () => playing ? stop() : play());
+  $('#lNext').addEventListener('click', () => { if (si < L[li].steps.length - 1) go(li, si + 1); else if (li < L.length - 1) go(li + 1, 0); });
+  $('#lPrev').addEventListener('click', () => { if (si > 0) go(li, si - 1); else if (li > 0) go(li - 1, L[li - 1].steps.length - 1); });
+  $('#lNextC').addEventListener('click', () => { if (li < L.length - 1) go(li + 1, 0); });
+  $('#lPrevC').addEventListener('click', () => go(si > 0 ? li : Math.max(0, li - 1), 0));
+  $('#lRate').addEventListener('click', function () { rate = rate === 1 ? 0.85 : rate === 0.85 ? 1.15 : 1; this.textContent = (rate < 1 ? '🐢 ' : rate > 1 ? '🐇 ' : '🐢 ') + String(rate).replace('.', ',') + '×'; if (playing) speak(); });
+  $('#lSubs').addEventListener('click', function () { subs = !subs; this.textContent = '💬 titulky: ' + (subs ? 'áno' : 'nie'); apply(); });
+  $('#lMute').addEventListener('click', function () { mute = !mute; this.textContent = mute ? '🔇 bez hlasu' : '🔊 hlas'; if (playing) speak(); });
+  $('#lMenuBtn').addEventListener('click', () => {
+    const m = $('#lMenu'); m.hidden = !m.hidden;
+    if (!m.hidden) {
+      m.innerHTML = L.map((c, i) => `<button class="lmi${i === li ? ' on' : ''}" data-i="${i}"><span>${c.icon}</span> ${i + 1}. ${c.t}</button>`).join('');
+      m.querySelectorAll('[data-i]').forEach(b => b.addEventListener('click', () => { m.hidden = true; go(+b.dataset.i, 0); }));
+    }
+  });
+  openLesson = function () {
+    show('lesson'); if (ss) pickVoice();
+    $('#lMenu').hidden = true;
+    renderChapter();
+    if (!playing) $('#lSub').textContent = subs ? '▶ Ťukni na Prehrať. (Zapni zvuk a vypni tichý režim.)' : '';
+  };
+})();
 
 /* ---------- PWA ---------- */
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
